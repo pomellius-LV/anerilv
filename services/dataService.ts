@@ -90,7 +90,7 @@ export const DEFAULT_GOOGLE_PROFILE: GoogleProfileConfig = {
   rating: '',
   reviewsCount: '',
   mapsUrl:
-    "https://www.google.com/maps/place/56%C2%B054'30.6%22N+24%C2%B010'56.3%22E/@56.9085003,24.1822941,17z/"
+    'https://www.google.com/maps/search/?api=1&query=Salons+Aneri%2C+Latgales+iela+264%2C+Riga'
 };
 
 export interface TaxonomyCategory {
@@ -232,6 +232,10 @@ class DataService {
   public d1Error: string | null = null;
   public snowConfig: SnowConfig = { ...DEFAULT_SNOW_CONFIG };
   public googleProfile: GoogleProfileConfig = { ...DEFAULT_GOOGLE_PROFILE };
+  public seoOverrides: Record<
+    string,
+    { title?: string | null; description?: string | null; keywords?: string | null; h1?: string | null }
+  > = {};
 
   public getSnowEnabled(): boolean {
     return this.snowConfig.enabled;
@@ -243,6 +247,12 @@ class DataService {
 
   public getGoogleProfile(): GoogleProfileConfig {
     return this.googleProfile;
+  }
+
+  public getSeoOverrideForPath(pathname: string) {
+    const clean = (pathname || '/').split('?')[0].split('#')[0];
+    const normalized = clean.length > 1 && clean.endsWith('/') ? clean.slice(0, -1) : clean || '/';
+    return this.seoOverrides[normalized] || null;
   }
 
   private applySettingsMap(settings: Record<string, string>) {
@@ -1006,6 +1016,649 @@ class DataService {
       catalog: contentData
     }, null, 2);
   }
+
+  // Fetch public active SEO meta overrides from Cloudflare D1
+  public async fetchPublicSeoOverrides(): Promise<
+    Record<string, { title?: string | null; description?: string | null; keywords?: string | null; h1?: string | null }>
+  > {
+    try {
+      const res = await fetch('/api/public/seo-overrides', {
+        headers: { Accept: 'application/json' },
+        cache: 'no-cache'
+      });
+      if (!res.ok) return {};
+      const data = await res.json();
+      if (data?.overrides && typeof data.overrides === 'object') {
+        this.seoOverrides = data.overrides;
+        this.notify();
+        return data.overrides;
+      }
+      return {};
+    } catch {
+      return {};
+    }
+  }
+
+  // Admin: fetch all SEO overrides from D1
+  public async fetchAdminSeoOverrides(): Promise<{
+    ok: boolean;
+    overrides: SeoOverrideItem[];
+    error?: string;
+  }> {
+    try {
+      const res = await fetch('/api/admin/seo-overrides', {
+        headers: { Accept: 'application/json' },
+        cache: 'no-cache'
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        return {
+          ok: false,
+          overrides: [],
+          error: data.error || data.message || `HTTP ${res.status}`
+        };
+      }
+      return { ok: true, overrides: data.overrides || [] };
+    } catch (e: any) {
+      return { ok: false, overrides: [], error: e?.message || 'Network error' };
+    }
+  }
+
+  // Admin: save or update live SEO override in D1
+  public async saveAdminSeoOverride(payload: SeoOverrideItem): Promise<{
+    ok: boolean;
+    override?: SeoOverrideItem;
+    error?: string;
+  }> {
+    try {
+      const res = await fetch('/api/admin/seo-overrides', {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        return { ok: false, error: data.error || data.message || `HTTP ${res.status}` };
+      }
+      await this.fetchPublicSeoOverrides();
+      return { ok: true, override: data.override };
+    } catch (e: any) {
+      return { ok: false, error: e?.message || 'Network error' };
+    }
+  }
+
+  // Admin: delete live SEO override from D1
+  public async deleteAdminSeoOverride(routePath: string): Promise<{
+    ok: boolean;
+    error?: string;
+  }> {
+    try {
+      const res = await fetch(
+        `/api/admin/seo-overrides?route_path=${encodeURIComponent(routePath)}`,
+        {
+          method: 'DELETE',
+          headers: { Accept: 'application/json' }
+        }
+      );
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        return { ok: false, error: data.error || data.message || `HTTP ${res.status}` };
+      }
+      await this.fetchPublicSeoOverrides();
+      return { ok: true };
+    } catch (e: any) {
+      return { ok: false, error: e?.message || 'Network error' };
+    }
+  }
+
+  // Admin: read server Service Account status + stored D1 GSC snapshots
+  public async fetchAdminGscStatus(): Promise<{
+    ok: boolean;
+    serviceAccountConfigured: boolean;
+    defaultSiteUrl: string;
+    snapshots: GscSnapshotRecord[];
+    error?: string;
+  }> {
+    try {
+      const res = await fetch('/api/admin/gsc', {
+        headers: { Accept: 'application/json' },
+        cache: 'no-cache'
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        return {
+          ok: false,
+          serviceAccountConfigured: false,
+          defaultSiteUrl: 'sc-domain:aneri.lv',
+          snapshots: [],
+          error: data.error || data.message || `HTTP ${res.status}`
+        };
+      }
+      return {
+        ok: true,
+        serviceAccountConfigured: !!data.serviceAccountConfigured,
+        defaultSiteUrl: data.defaultSiteUrl || 'sc-domain:aneri.lv',
+        snapshots: data.snapshots || []
+      };
+    } catch (e: any) {
+      return {
+        ok: false,
+        serviceAccountConfigured: false,
+        defaultSiteUrl: 'sc-domain:aneri.lv',
+        snapshots: [],
+        error: e?.message || 'Network error'
+      };
+    }
+  }
+
+  // Admin: persist a GSC snapshot (fetched via browser OAuth) into D1
+  public async saveGscSnapshot(analysis: any): Promise<{
+    ok: boolean;
+    snapshotId?: string;
+    error?: string;
+  }> {
+    try {
+      const res = await fetch('/api/admin/gsc', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({ action: 'save_snapshot', analysis })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        return { ok: false, error: data.error || data.message || `HTTP ${res.status}` };
+      }
+      return { ok: true, snapshotId: data.snapshotId };
+    } catch (e: any) {
+      return { ok: false, error: e?.message || 'Network error' };
+    }
+  }
+
+  // Admin: trigger server-side Service Account GSC sync on Cloudflare Edge
+  public async syncGscViaServiceAccount(params: {
+    siteUrl?: string;
+    periodDays: 7 | 28;
+    countryFilter: 'ALL' | 'LVA';
+  }): Promise<{
+    ok: boolean;
+    snapshotId?: string;
+    analysis?: any;
+    error?: string;
+  }> {
+    try {
+      const res = await fetch('/api/admin/gsc', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          action: 'sync_service_account',
+          ...params
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        return { ok: false, error: data.error || data.message || `HTTP ${res.status}` };
+      }
+      return {
+        ok: true,
+        snapshotId: data.snapshotId,
+        analysis: data.analysis
+      };
+    } catch (e: any) {
+      return { ok: false, error: e?.message || 'Network error' };
+    }
+  }
+
+  private getPreviewFeedbackItems(): SiteFeedbackItem[] {
+    if (typeof window === 'undefined') return [];
+    try {
+      const raw = window.localStorage.getItem('aneri_site_feedback_preview_items');
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  private savePreviewFeedbackItems(items: SiteFeedbackItem[]) {
+    if (typeof window === 'undefined') return;
+    try {
+      window.localStorage.setItem('aneri_site_feedback_preview_items', JSON.stringify(items.slice(0, 100)));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
+
+  // Public: Submit visitor site experience vote (Yes / No + optional tags/comment)
+  public async submitSiteFeedback(payload: SiteFeedbackSubmission): Promise<{
+    ok: boolean;
+    id?: string;
+    offline?: boolean;
+    error?: string;
+  }> {
+    const appendPreviewRecord = (id: string) => {
+      const existing = this.getPreviewFeedbackItems();
+      const record: SiteFeedbackItem = {
+        id,
+        vote: payload.vote,
+        reasons: payload.reasons || [],
+        comment: payload.comment?.trim() || null,
+        pagePath: payload.pagePath || '/',
+        lang: payload.lang || 'lv',
+        createdAt: new Date().toISOString()
+      };
+      this.savePreviewFeedbackItems([record, ...existing.filter(item => item.id !== id)]);
+    };
+
+    try {
+      const res = await fetch('/api/public/feedback', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        if (this.isPreviewHost()) {
+          const localId = `fb_preview_${Date.now()}`;
+          appendPreviewRecord(localId);
+          return { ok: true, id: localId, offline: true };
+        }
+        return { ok: false, error: `HTTP ${res.status}` };
+      }
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        return {
+          ok: false,
+          error: data.error || data.message || `HTTP ${res.status}`
+        };
+      }
+
+      const id = data.id || `fb_${Date.now()}`;
+      if (data.status === 'offline' && this.isPreviewHost()) {
+        appendPreviewRecord(id);
+      }
+
+      return {
+        ok: true,
+        id,
+        offline: data.status === 'offline'
+      };
+    } catch (e: any) {
+      if (this.isPreviewHost()) {
+        const localId = `fb_preview_${Date.now()}`;
+        appendPreviewRecord(localId);
+        return { ok: true, id: localId, offline: true };
+      }
+      return { ok: false, error: e?.message || 'Network error' };
+    }
+  }
+
+  // Admin: Fetch site feedback summary & list from D1 (or localStorage snapshot in preview sandbox)
+  public async fetchAdminFeedback(): Promise<{
+    ok: boolean;
+    offline?: boolean;
+    summary: SiteFeedbackSummary;
+    items: SiteFeedbackItem[];
+    error?: string;
+  }> {
+    const buildSummary = (items: SiteFeedbackItem[]): SiteFeedbackSummary => {
+      let yesCount = 0;
+      let noCount = 0;
+      const reasonCounts: Record<string, number> = {};
+      for (const item of items) {
+        if (item.vote === 'yes') yesCount++;
+        else noCount++;
+        for (const reason of item.reasons || []) {
+          reasonCounts[reason] = (reasonCounts[reason] || 0) + 1;
+        }
+      }
+      const total = yesCount + noCount;
+      return {
+        total,
+        yesCount,
+        noCount,
+        satisfactionPct: total > 0 ? Math.round((yesCount / total) * 100) : null,
+        reasonCounts
+      };
+    };
+
+    try {
+      const res = await fetch('/api/admin/feedback', {
+        headers: { Accept: 'application/json' },
+        cache: 'no-cache'
+      });
+
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        const previewItems = this.getPreviewFeedbackItems();
+        return {
+          ok: true,
+          offline: true,
+          summary: buildSummary(previewItems),
+          items: previewItems
+        };
+      }
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        return {
+          ok: false,
+          summary: { total: 0, yesCount: 0, noCount: 0, satisfactionPct: null, reasonCounts: {} },
+          items: [],
+          error: data.error || data.message || `HTTP ${res.status}`
+        };
+      }
+
+      if (data.status === 'offline') {
+        const previewItems = this.getPreviewFeedbackItems();
+        return {
+          ok: true,
+          offline: true,
+          summary: buildSummary(previewItems),
+          items: previewItems
+        };
+      }
+
+      return {
+        ok: true,
+        summary: data.summary || buildSummary(data.items || []),
+        items: Array.isArray(data.items) ? data.items : []
+      };
+    } catch (e: any) {
+      if (this.isPreviewHost()) {
+        const previewItems = this.getPreviewFeedbackItems();
+        return {
+          ok: true,
+          offline: true,
+          summary: buildSummary(previewItems),
+          items: previewItems
+        };
+      }
+      return {
+        ok: false,
+        summary: { total: 0, yesCount: 0, noCount: 0, satisfactionPct: null, reasonCounts: {} },
+        items: [],
+        error: e?.message || 'Network error'
+      };
+    }
+  }
+
+  // Admin: Delete feedback item from D1 (or preview localStorage)
+  public async deleteAdminFeedback(id: string): Promise<{ ok: boolean; error?: string }> {
+    const cleanId = (id || '').trim();
+    if (!cleanId) return { ok: false, error: 'Missing feedback id' };
+
+    if (cleanId.startsWith('fb_preview_')) {
+      const remaining = this.getPreviewFeedbackItems().filter(item => item.id !== cleanId);
+      this.savePreviewFeedbackItems(remaining);
+      return { ok: true };
+    }
+
+    try {
+      const res = await fetch(`/api/admin/feedback?id=${encodeURIComponent(cleanId)}`, {
+        method: 'DELETE',
+        headers: { Accept: 'application/json' }
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        return { ok: false, error: data.error || data.message || `HTTP ${res.status}` };
+      }
+      return { ok: true };
+    } catch (e: any) {
+      return { ok: false, error: e?.message || 'Network error' };
+    }
+  }
+
+  private isSafeGalleryPhotoUrl(url: unknown): url is string {
+    if (typeof url !== 'string') return false;
+    const trimmed = url.trim();
+    return trimmed.startsWith('/api/public/gallery-photo?key=') || trimmed.startsWith('https://');
+  }
+
+  // Public: Fetch active R2 gallery photos indexed in D1
+  public async fetchPublicGalleryPhotos(): Promise<GalleryPhotoItem[]> {
+    try {
+      const res = await fetch('/api/public/gallery', {
+        headers: { Accept: 'application/json' },
+        cache: 'no-cache'
+      });
+      if (!res.ok) return [];
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) return [];
+      const data = await res.json().catch(() => ({}));
+      if (!data?.ok || !Array.isArray(data.photos)) return [];
+      return data.photos.filter((p: any) => p && this.isSafeGalleryPhotoUrl(p.url));
+    } catch {
+      return [];
+    }
+  }
+
+  // Admin: Fetch all R2 gallery photos + binding status
+  public async fetchAdminGalleryPhotos(): Promise<AdminGalleryResponse> {
+    try {
+      const res = await fetch('/api/admin/gallery', {
+        headers: { Accept: 'application/json' },
+        cache: 'no-cache'
+      });
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        return {
+          ok: true,
+          offline: true,
+          r2Configured: false,
+          d1Configured: false,
+          photos: []
+        };
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        return {
+          ok: false,
+          r2Configured: Boolean(data?.r2Configured),
+          d1Configured: Boolean(data?.d1Configured),
+          photos: [],
+          error: data?.error || data?.message || `HTTP ${res.status}`
+        };
+      }
+      return {
+        ok: true,
+        offline: data.status === 'offline',
+        r2Configured: Boolean(data.r2Configured),
+        d1Configured: Boolean(data.d1Configured),
+        photos: Array.isArray(data.photos)
+          ? data.photos.filter((p: any) => p && this.isSafeGalleryPhotoUrl(p.url))
+          : []
+      };
+    } catch (e: any) {
+      return {
+        ok: false,
+        offline: this.isPreviewHost(),
+        r2Configured: false,
+        d1Configured: false,
+        photos: [],
+        error: e?.message || 'Network error'
+      };
+    }
+  }
+
+  // Admin: Upload image to Cloudflare R2 bucket GALLERY_BUCKET via /api/admin/gallery
+  public async uploadAdminGalleryPhoto(
+    file: File | Blob,
+    caption?: string,
+    filename?: string
+  ): Promise<{ ok: boolean; photo?: GalleryPhotoItem; error?: string }> {
+    try {
+      const formData = new FormData();
+      if (filename && !(file instanceof File)) {
+        formData.append('file', file, filename);
+      } else {
+        formData.append('file', file);
+      }
+      if (caption && caption.trim()) {
+        formData.append('caption', caption.trim().slice(0, 160));
+      }
+
+      const res = await fetch('/api/admin/gallery', {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: formData
+      });
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        return {
+          ok: false,
+          error: this.isPreviewHost()
+            ? 'Загрузка в R2 работает на опубликованном сайте aneri.lv/admin с подключённым бакетом GALLERY_BUCKET.'
+            : `HTTP ${res.status}`
+        };
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        return { ok: false, error: data?.error || data?.message || `HTTP ${res.status}` };
+      }
+      return { ok: true, photo: data.photo };
+    } catch (e: any) {
+      return { ok: false, error: e?.message || 'Network error' };
+    }
+  }
+
+  // Admin: Update gallery photo caption, visibility, or sort order in D1
+  public async updateAdminGalleryPhoto(payload: {
+    id: string;
+    caption?: string | null;
+    is_active?: number;
+    sort_order?: number;
+  }): Promise<{ ok: boolean; error?: string }> {
+    try {
+      const res = await fetch('/api/admin/gallery', {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        return { ok: false, error: data?.error || data?.message || `HTTP ${res.status}` };
+      }
+      return { ok: true };
+    } catch (e: any) {
+      return { ok: false, error: e?.message || 'Network error' };
+    }
+  }
+
+  // Admin: Delete gallery photo from R2 + D1
+  public async deleteAdminGalleryPhoto(id: string): Promise<{ ok: boolean; error?: string }> {
+    const cleanId = (id || '').trim();
+    if (!cleanId) return { ok: false, error: 'Missing photo id' };
+    try {
+      const res = await fetch(`/api/admin/gallery?id=${encodeURIComponent(cleanId)}`, {
+        method: 'DELETE',
+        headers: { Accept: 'application/json' }
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        return { ok: false, error: data?.error || data?.message || `HTTP ${res.status}` };
+      }
+      return { ok: true };
+    } catch (e: any) {
+      return { ok: false, error: e?.message || 'Network error' };
+    }
+  }
+}
+
+export interface GalleryPhotoItem {
+  id: string;
+  r2Key: string;
+  url: string;
+  caption: string | null;
+  contentType?: string;
+  sizeBytes?: number;
+  sortOrder: number;
+  isActive: number;
+  uploadedBy?: string | null;
+  createdAt?: string;
+}
+
+export interface AdminGalleryResponse {
+  ok: boolean;
+  offline?: boolean;
+  r2Configured: boolean;
+  d1Configured: boolean;
+  photos: GalleryPhotoItem[];
+  error?: string;
+}
+
+export type FeedbackReasonId =
+  | 'hard_to_find_prices'
+  | 'need_more_photos'
+  | 'want_online_booking'
+  | 'want_card_payment'
+  | 'mobile_navigation'
+  | 'other';
+
+export interface SiteFeedbackSubmission {
+  vote: 'yes' | 'no';
+  reasons?: FeedbackReasonId[];
+  comment?: string;
+  pagePath: string;
+  lang: Language;
+}
+
+export interface SiteFeedbackItem {
+  id: string;
+  vote: 'yes' | 'no';
+  reasons: string[];
+  comment: string | null;
+  pagePath: string;
+  lang: Language;
+  createdAt: string;
+}
+
+export interface SiteFeedbackSummary {
+  total: number;
+  yesCount: number;
+  noCount: number;
+  satisfactionPct: number | null;
+  reasonCounts: Record<string, number>;
+}
+
+export interface SeoOverrideItem {
+  route_path: string;
+  title?: string | null;
+  description?: string | null;
+  keywords?: string | null;
+  h1?: string | null;
+  is_active?: number;
+  updated_by?: string;
+  updated_at?: string;
+}
+
+export interface GscSnapshotRecord {
+  id: string;
+  siteUrl: string;
+  periodDays: number;
+  countryFilter: 'ALL' | 'LVA';
+  startDate: string;
+  endDate: string;
+  source: 'oauth' | 'service_account' | 'cron';
+  createdBy?: string;
+  createdAt?: string;
+  analysis: any;
 }
 
 export const dataService = new DataService();
+

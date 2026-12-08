@@ -12,21 +12,25 @@ interface HeroProps {
 const HERO_UI: Record<
   Language,
   {
+    topKicker: string;
     mapLabel: string;
     interiorCaption: string;
   }
 > = {
   lv: {
+    topKicker: 'Rīga, Ķengarags · Latgales iela 264 · 7. un 14. tramvajs · Bezmaksas stāvvieta',
     mapLabel: 'Skatīt Google kartē',
-    interiorCaption: 'Latgales iela 264 · t/c Mego · Bezmaksas stāvvieta pie ieejas'
+    interiorCaption: 'Mūsdienīgs salona interjers · Profesionāla kosmētika Matrix & L\'Oreal'
   },
   ru: {
+    topKicker: 'Рига, Кенгарагс · ул. Латгалес 264 · Трамваи 7 и 14 · Бесплатная парковка',
     mapLabel: 'Открыть на карте Google',
-    interiorCaption: 'ул. Латгалес 264 · т/ц Mego · Бесплатная парковка у входа'
+    interiorCaption: 'Уютный интерьер салона · Профессиональная косметика Matrix & L\'Oreal'
   },
   en: {
+    topKicker: 'Riga, Kengarags · Latgales iela 264 · Trams 7 & 14 · Free Parking',
     mapLabel: 'View on Google Maps',
-    interiorCaption: 'Latgales iela 264 · TC Mego · Free private entrance parking'
+    interiorCaption: 'Modern salon interior · Matrix & L\'Oreal professional care'
   }
 };
 
@@ -36,7 +40,7 @@ const Hero: React.FC<HeroProps> = ({ content, lang, onBookingCall }) => {
   const ui = HERO_UI[lang] || HERO_UI.lv;
   const bgImage = "url('/photos/facade.jpg')";
   const mapUrl =
-    "https://www.google.com/maps/place/56%C2%B054'30.6%22N+24%C2%B010'56.3%22E/@56.9085003,24.1822941,17z/";
+    'https://www.google.com/maps/search/?api=1&query=Salons+Aneri%2C+Latgales+iela+264%2C+Riga';
 
   return (
     <section className="relative flex flex-col bg-[#F5F6F8]">
@@ -54,8 +58,8 @@ const Hero: React.FC<HeroProps> = ({ content, lang, onBookingCall }) => {
 
         <div className="relative z-10 container mx-auto px-4 md:px-6 text-center max-w-5xl pt-28 pb-28 md:pb-36">
           {/* Unboxed Silver Location Kicker */}
-          <p className="text-[11px] sm:text-xs uppercase tracking-[0.28em] text-[#E3E7ED] font-medium mb-6">
-            Latgales iela 264 · Rīga, Ķengarags
+          <p className="text-[11px] sm:text-xs uppercase tracking-[0.24em] text-[#E3E7ED] font-medium mb-6">
+            {ui.topKicker}
           </p>
 
           <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-[6.25rem] font-serif font-semibold text-white mb-7 tracking-tight leading-[0.98] drop-shadow-xl">
@@ -118,11 +122,11 @@ const Hero: React.FC<HeroProps> = ({ content, lang, onBookingCall }) => {
               href={mapUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 text-[11px] text-[#E3E7ED] hover:text-white uppercase tracking-[0.22em] font-medium transition-colors"
+              className="group inline-flex items-center gap-2.5 text-sm sm:text-base text-white hover:text-[#FFD6DD] uppercase tracking-[0.18em] font-semibold px-3 py-2 border-b border-white/35 hover:border-[#E33955] transition-colors"
             >
-              <MapPin size={13} className="text-[#E33955]" />
+              <MapPin size={17} className="text-[#E33955] shrink-0" />
               <span>{ui.mapLabel}</span>
-              <ExternalLink size={11} className="opacity-70 group-hover:opacity-100 transition-opacity" />
+              <ExternalLink size={14} className="opacity-80 group-hover:opacity-100 transition-opacity shrink-0" />
             </a>
           </div>
         </div>

@@ -38,9 +38,10 @@ function escapeJsonForScript(obj: unknown): string {
 
 export const onRequest = async (context: {
   request: Request;
+  env?: { DB?: any };
   next: () => Promise<Response>;
 }) => {
-  const { request } = context;
+  const { request, env } = context;
 
   // Strictly process only GET requests for page routes
   if (request.method !== 'GET') {
@@ -75,6 +76,35 @@ export const onRequest = async (context: {
   }
 
   const seo = getEdgeSeoPayload(path);
+
+  // Merge active D1 SEO overrides (zero-rebuild live Title / Description / Keywords / H1 updates)
+  if (env?.DB) {
+    try {
+      const normalizedPath = path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path;
+      const overrideRow = await env.DB.prepare(
+        'SELECT title, description, keywords, h1 FROM seo_overrides WHERE route_path = ? AND is_active = 1 LIMIT 1'
+      )
+        .bind(normalizedPath)
+        .first();
+
+      if (overrideRow) {
+        if (typeof overrideRow.title === 'string' && overrideRow.title.trim()) {
+          seo.title = overrideRow.title.trim();
+        }
+        if (typeof overrideRow.description === 'string' && overrideRow.description.trim()) {
+          seo.description = overrideRow.description.trim();
+        }
+        if (typeof overrideRow.keywords === 'string' && overrideRow.keywords.trim()) {
+          seo.keywords = overrideRow.keywords.trim();
+        }
+        if (typeof overrideRow.h1 === 'string' && overrideRow.h1.trim()) {
+          seo.h1 = overrideRow.h1.trim();
+        }
+      }
+    } catch {
+      // Ignore gracefully if seo_overrides table has not been initialized yet
+    }
+  }
 
   const headInjections = [
     `<link rel="canonical" href="${escapeHtml(seo.canonicalUrl)}" />`,

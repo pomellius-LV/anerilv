@@ -408,6 +408,22 @@ export async function validateCloudflareAccessRequest(
   };
 }
 
+const TRUSTED_ADMIN_ORIGINS = new Set([
+  'https://aneri.lv',
+  'https://www.aneri.lv',
+  'https://tst.aneri.lv'
+]);
+
+function resolveAllowedOrigin(request: Request, isPrivilegedRoute: boolean): string | null {
+  if (!isPrivilegedRoute) return '*';
+  const origin = request.headers.get('Origin');
+  if (!origin) return null;
+  if (TRUSTED_ADMIN_ORIGINS.has(origin) || origin.endsWith('.anerilv.pages.dev')) {
+    return origin;
+  }
+  return null;
+}
+
 export const onRequest = async (context: {
   request: Request;
   env: Env;
@@ -416,16 +432,23 @@ export const onRequest = async (context: {
 }) => {
   const { request, env } = context;
   const url = new URL(request.url);
+  const isPrivilegedRoute =
+    url.pathname.startsWith('/api/admin') || url.pathname.startsWith('/api/cron');
+  const allowedOrigin = resolveAllowedOrigin(request, isPrivilegedRoute);
 
   // Handle CORS preflight
   if (request.method === 'OPTIONS') {
+    const preflightHeaders: Record<string, string> = {
+      'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type, Authorization, Cf-Access-Jwt-Assertion, Cf-Access-Authenticated-User-Email',
+    };
+    if (allowedOrigin) {
+      preflightHeaders['Access-Control-Allow-Origin'] = allowedOrigin;
+      if (isPrivilegedRoute) preflightHeaders['Vary'] = 'Origin';
+    }
     return new Response(null, {
       status: 204,
-      headers: {
-        'Access-Control-Allow-Origin': '*',
-        'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type, Authorization, Cf-Access-Jwt-Assertion, Cf-Access-Authenticated-User-Email',
-      },
+      headers: preflightHeaders,
     });
   }
 
@@ -460,7 +483,12 @@ export const onRequest = async (context: {
 
   // Clone and append production security headers
   const newHeaders = new Headers(response.headers);
-  newHeaders.set('Access-Control-Allow-Origin', '*');
+  if (allowedOrigin) {
+    newHeaders.set('Access-Control-Allow-Origin', allowedOrigin);
+    if (isPrivilegedRoute) newHeaders.set('Vary', 'Origin');
+  } else {
+    newHeaders.delete('Access-Control-Allow-Origin');
+  }
   newHeaders.set('X-Content-Type-Options', 'nosniff');
   newHeaders.set('X-Frame-Options', 'SAMEORIGIN');
 

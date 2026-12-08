@@ -46,66 +46,66 @@ export const THEMATIC_SERVICES_SEO: Record<ServiceSectionId, ThematicServiceSeo>
       en: 'Hair Salon in Riga'
     },
     titles: {
-      lv: 'Frizētava Rīgā – Griezumi, Airtouch un Krāsošana | Salons Aneri',
-      ru: 'Парикмахерская в Риге – Стрижки, Airtouch, Окрашивание | Салон Aneri',
-      en: 'Hair Salon in Riga – Haircuts, Airtouch & Keratin | Aneri Salon'
+      lv: 'Frizētava Ķengaragā un Rīgā (no 14 €) – Bio-ilgviļņi | Aneri',
+      ru: 'Парикмахерская Кенгарагс, Рига (от 14 €) – Латгалес 264 | Aneri',
+      en: 'Hair Salon Kengarags & Riga (from 14 €) – Cuts, Airtouch | Aneri'
     },
     descriptions: {
-      lv: 'Frizētava Rīgā visiem rajoniem: dāmu, vīriešu un bērnu griezumi, Airtouch, Balayage, keratīns. Ērta piebraukšana un bezmaksas stāvvieta pie ieejas. +371 27580047.',
-      ru: 'Парикмахерская в Риге для клиентов со всего города: стрижки, Airtouch, балаяж, кератин GLOBAL. Удобный заезд, трамвай 7 и бесплатная парковка у входа. +371 27580047.',
-      en: 'Professional hair salon in Riga: haircuts, Airtouch, Balayage, and keratin treatments. Easy city-wide access via tram 7 and free parking at the door. +371 27580047.'
+      lv: 'Frizētava Ķengaragā, Rīgā (Latgales iela 264, bij. Maskavas): griezumi no 14 €, bio-ilgviļņi cenas 45–75 €, matu botokss un keratīns, Airtouch. 7. un 14. tramvajs, bezmaksas stāvvieta.',
+      ru: 'Парикмахерская в Кенгарагсе и Риге (ул. Латгалес 264, бывш. Маскавас): стрижки от 14 €, био-завивка 45–75 €, уход и ботокс для волос, Airtouch. Опыт 15+ лет, парковка у входа. +371 27580047.',
+      en: 'Hair salon in Kengarags, Riga (Latgales iela 264, ex-Maskavas): haircuts from 14 €, bio-perm 45–75 €, hair botox & keratin, Airtouch. Trams 7 & 14, free parking. +371 27580047.'
     },
     keywords: {
-      lv: 'frizētava Rīgā, frizieris Rīga, lētas frizētavas Rīgā, matu krāsošana Rīgā, Airtouch Rīga, frizētava bezmaksas stāvvieta, Ķengarags',
-      ru: 'парикмахерская в Риге, парикмахер Рига, стрижка Рига, покраска волос Airtouch Рига, парикмахерская бесплатная парковка, Кенгарагс',
-      en: 'hair salon Riga, hairdresser Riga, Airtouch Riga, keratin Riga, beauty salon free parking'
+      lv: 'frizētava ķengarags, frizētava, frizētava Rīgā, bio ilgviļņi cenas, matu botokss, Airtouch Rīga, frizētava Latgales iela, bijusī Maskavas iela, Rušonu, Prūšu, Malnavas, Aglonas, 7. un 14. tramvajs',
+      ru: 'парикмахерская кенгарагс, парикмахерская Латгалес Маскавас, бывшая улица Маскавас, парикмахерская в Риге, био-завивка цены, ботокс для волос, стрижка Рига, Airtouch, Rušonu, Prūšu, 7 и 14 трамвай',
+      en: 'hair salon Kengarags, hair salon Riga, bio-perm price Riga, hair botox Riga, Airtouch Riga, Latgales iela 264, former Maskavas iela, beauty salon free parking'
     },
     h1: {
-      lv: 'Frizētava Rīgā – Griezumi, Krāsošana un Matu Kopšana',
-      ru: 'Парикмахерская в Риге – Стрижки, Окрашивание и Уход',
-      en: 'Hair Salon in Riga – Haircuts, Coloring & Keratin'
+      lv: 'Frizētava Ķengaragā un Rīgā – Griezumi, Bio-ilgviļņi un Matu Kopšana',
+      ru: 'Парикмахерская в Кенгарагсе и Риге – Стрижки, Био-завивка и Уход',
+      en: 'Hair Salon in Kengarags & Riga – Haircuts, Bio-Perm & Keratin'
     },
     subtitles: {
-      lv: 'Profesionāli frizieri klientiem no visas Rīgas — ar bezmaksas privātu stāvvietu pie salona.',
-      ru: 'Профессиональные парикмахеры для клиентов со всей Риги — с собственной бесплатной парковкой у входа.',
-      en: 'Experienced hairstylists serving all of Riga with convenient free private parking right at the salon.'
+      lv: 'Frizieri ar 15+ gadu pieredzi Latgales ielā 264 (bijusī Maskavas iela) — griezumi no 14 €, bio-ilgviļņi 45–75 €, keratīns un matu botokss.',
+      ru: 'Парикмахерская на ул. Латгалес 264 (бывш. ул. Маскавас) для Кенгарагса и всей Риги — стрижки от 14 €, био-завивка, уход и парковка у входа.',
+      en: 'Experienced hairstylists at Latgales iela 264 (ex-Maskavas) serving Kengarags and all of Riga — cuts from 14 €, bio-perm, keratin & free parking.'
     },
     intro: {
-      lv: 'Salons Aneri uzņem klientus no visas Rīgas — centra, Pļavniekiem, Purvciema, Imantas un Ķengaraga. Pie mums pieejami precīzi sieviešu, vīriešu un bērnu matu griezumi, modernas krāsošanas tehnikas (Airtouch, Balayage, kolorēšana), ilgviļņi un "GLOBAL" keratīna taisnošana par godīgām cenām bez centra autostāvvietu izmaksām.',
-      ru: 'В салон Aneri приезжают клиенты со всех районов Риги — из центра, Плявниеков, Пурвциемса и Кенгарагса. Мы выполняем женские, мужские и детские стрижки, сложное окрашивание (Airtouch, шатуш, балаяж), мелирование, био-завивку и кератиновое выпрямление GLOBAL на косметике Matrix и L\'Oreal без переплат и с бесплатной парковкой у дверей.',
-      en: 'Clients visit Aneri Salon from all across Riga thanks to consistent results with Matrix and L\'Oreal Professional products, fair prices, and stress-free free private parking right outside Latgales iela 264.'
+      lv: 'Salons Aneri frizētava Ķengaragā atrodas Latgales ielā 264 (bijusī Maskavas iela 264) pretim TC Dole un veikalam Mego — dažu minūšu attālumā no Rušonu, Prūšu, Malnavas, Aglonas, Višķu un Lokomotīves ielas, kā arī 12–15 minūšu braucienā ar 7. un 14. tramvaju no centra. Piedāvājam sieviešu, vīriešu un bērnu griezumus no 14 €, bio-ilgviļņus (45–75 €), Airtouch, Balayage, "GLOBAL" keratīnu un konsultācijas par matu botoksu bez centra uzcenojuma.',
+      ru: 'Парикмахерская Salons Aneri (ул. Латгалес 264, бывшая ул. Маскавас 264) удобно расположена в Кенгарагсе рядом с ТЦ Dole и Mego — близко к улицам Rušonu, Prūšu, Malnavas, Aglonas, Višķu и Lokomotīves, и в 12–15 минутах от центра Риги на трамваях 7 и 14. Выполняем женские, мужские и детские стрижки от 14 €, био-завивку (45–75 €), Airtouch, шатуш и кератиновое восстановление / ботокс для волос на косметике Matrix и L\'Oreal.',
+      en: 'Located at Latgales iela 264 (formerly Maskavas iela 264) in Kengarags near TC Dole, Aneri Salon welcomes neighbors from Rušonu, Prūšu, Malnavas, Aglonas, Višķu, and Lokomotīves streets as well as clients across Riga via Trams 7 & 14. Services include haircuts from 14 €, bio-perm (45–75 €), Airtouch, and keratin / hair botox consultations.'
     },
     highlights: {
       lv: [
-        { title: 'Bezmaksas stāvvieta Rīgā', text: 'Privāta autostāvvieta tieši pie salona ieejas Latgales ielā 264 — bez Rīgas centra stāvvietu maksas.' },
-        { title: 'Ērta satiksme no jebkura rajona', text: 'Tiešs 7. tramvajs no centra un autobusi 15, 18, 31, 49, 60 pie TC Dole / Mego.' },
-        { title: 'Matrix un L\'Oreal kvalitāte', text: 'Saudzīgas krāsas, Airtouch un keratīna procedūras ar vairāk nekā 15 gadu pieredzi.' }
+        { title: 'Bio-ilgviļņi (45–75 €) un Matu botokss', text: 'Saudzīgi bio-ilgviļņi apjomam un lokām, kā arī "GLOBAL" keratīns un matu botokss matu atjaunošanai.' },
+        { title: 'Griezumi un Airtouch no 14 €', text: 'Bērnu un senioru griezumi no 14 €, vīriešu 16–18 €, dāmu no 22 € — skaidras cenas bez piemaksas par stāvvietu.' },
+        { title: 'Latgales 264 (bij. Maskavas) · Bezmaksas stāvvieta', text: '7. un 14. tramvajs pie TC Dole / Rušonu ielas un privāta autostāvvieta tieši pie durvīm.' }
       ],
       ru: [
-        { title: 'Бесплатная парковка у входа', text: 'Собственная парковка на ул. Латгалес 264 — не нужно искать место и платить за стоянку в центре Риги.' },
-        { title: 'Удобно ехать из любой части Риги', text: 'Прямой 7-й трамвай от центра и автобусы 15, 18, 31, 49, 60 до остановки ТЦ Доле.' },
-        { title: 'Косметика Matrix и L\'Oreal', text: 'Проверенные материалы и мастера с опытом более 15 лет в женских, мужских и детских стрижках.' }
+        { title: 'Стрижки от 14 € и Био-завивка 45–75 €', text: 'Мужские стрижки 16–18 €, женские от 22 €, детские 14 €, щадящая био-завивка и кератин GLOBAL / ботокс волос.' },
+        { title: 'Парикмахерская на Латгалес (бывш. Маскавас)', text: 'Удобно пешком с улиц Rušonu, Prūšu, Malnavas, Aglonas и на прямых трамваях 7 и 14 из центра Риги.' },
+        { title: 'Косметика Matrix и L\'Oreal · Парковка', text: 'Мастера со стажем 15+ лет и собственная бесплатная парковка прямо перед входом.' }
       ],
       en: [
-        { title: 'Free Private Parking in Riga', text: 'Park right in front of the salon at Latgales iela 264 without paid city parking zones.' },
-        { title: 'Easy Access City-Wide', text: 'Direct Tram 7 from Riga center and buses 15, 18, 31, 49, 60 stopping next to TC Dole.' },
-        { title: 'Matrix & L\'Oreal Professional', text: 'Over 15 years of experience in precision cuts, Airtouch, coloring, and keratin care.' }
+        { title: 'Haircuts from 14 € & Bio-Perm 45–75 €', text: 'Transparent prices for cuts, Airtouch, gentle bio-perm, and GLOBAL keratin / hair botox treatments.' },
+        { title: 'Easy Access City-Wide', text: 'Direct Trams 7 & 14 ("Rušonu iela") and buses 15, 18, 31, 45, 49, 60 next to TC Dole.' },
+        { title: 'Free Private Parking', text: 'Park right outside at Latgales iela 264 (former Maskavas iela) without city parking fees.' }
       ]
     },
     faqs: {
       lv: [
-        { question: 'Vai pie frizētavas Rīgā ir bezmaksas stāvvieta?', answer: 'Jā, klientiem no jebkura Rīgas rajona tieši pie Salons Aneri ieejas Latgales ielā 264 ir pieejama bezmaksas privātā stāvvieta.' },
-        { question: 'Kādas krāsošanas tehnikas piedāvājat?', answer: 'Veicam gan klasisko krāsošanu 1 tonī un šķipsnas ar foliju, gan sarežģītas tehnikas: Airtouch, Balayage, kolorēšanu un tonēšanu.' },
-        { question: 'Cik maksā vīriešu un sieviešu griezums?', answer: 'Vīriešu griezums maksā 16.00 - 18.00 €, dāmu griezumi no 22.00 €, bet pensionāriem (65+) 14.00 - 15.00 €.' }
+        { question: 'Cik maksā bio-ilgviļņi un vai piedāvājat matu botoksu?', answer: 'Bio-ilgviļņi maksā 45.00 - 75.00 € atkarībā no matu garuma (ķīmiskie ilgviļņi 35.00 - 65.00 €). Matu nogludināšanai un spīdumam piedāvājam «GLOBAL» keratīna taisnošanu (55.00 - 110.00 €) un konsultācijas par matu botoksu.' },
+        { question: 'Kur tieši Ķengaragā atrodas frizētava — vai tā ir bijusī Maskavas iela?', answer: 'Jā, Salons Aneri atrodas Latgales ielā 264 (bijusī Maskavas iela 264), blakus TC Dole un Mego, netālu no Rušonu, Prūšu, Malnavas, Aglonas, Višķu un Lokomotīves ielas. Pie ieejas ir bezmaksas stāvvieta.' },
+        { question: 'Cik maksā vīriešu un sieviešu griezums?', answer: 'Vīriešu griezums maksā 16.00 - 18.00 €, dāmu griezumi no 22.00 €, bērniem 14.00 €, bet pensionāriem (65+) 14.00 - 15.00 €.' }
       ],
       ru: [
-        { question: 'Есть ли бесплатная парковка для клиентов из других районов Риги?', answer: 'Да, прямо перед входом в салон на ул. Латгалес 264 есть бесплатная частная парковка для наших гостей.' },
-        { question: 'Какие виды окрашивания и ухода за волосами вы делаете?', answer: 'Окрашивание в 1 тон, мелирование, колорирование, Airtouch, балаяж, био-завивка и кератиновое выпрямление GLOBAL.' },
-        { question: 'Как добраться до салона из центра Риги?', answer: 'На машине 12–15 минут по ул. Латгалес или прямым 7-м трамваем до ТЦ Доле / Mego.' }
+        { question: 'Где находится парикмахерская — ул. Латгалес 264 это бывшая Маскавас?', answer: 'Да, мы находимся на ул. Латгалес 264 (бывшая ул. Маскавас 264) напротив ТЦ Dole и Mego, рядом с улицами Rušonu, Prūšu, Malnavas, Aglonas, Višķu и Lokomotīves. Перед входом есть бесплатная парковка.' },
+        { question: 'Сколько стоит био-завивка, ботокс или кератин для волос?', answer: 'Био-завивка стоит 45.00 - 75.00 € в зависимости от длины волос, кератиновое выпрямление GLOBAL — 55.00 - 110.00 €. Мастер также поможет выбрать оптимальный уход между кератином и ботоксом для волос.' },
+        { question: 'Как добраться до парикмахерской из центра Риги?', answer: 'На прямых трамваях 7 и 14 до остановки «Rušonu iela», автобусами 15, 18, 31, 45, 49, 60 или на машине за 12–15 минут (парковка бесплатно).' }
       ],
       en: [
-        { question: 'Is parking free for visitors coming from across Riga?', answer: 'Yes, we provide free private parking directly in front of our entrance at Latgales iela 264.' },
-        { question: 'Do you perform complex hair coloring like Airtouch?', answer: 'Yes, our stylists perform single-tone coloring, foil highlights, Airtouch, Balayage, and keratin straightening.' }
+        { question: 'Is Latgales iela 264 the former Maskavas iela?', answer: 'Yes, Latgales iela 264 is the former Maskavas iela 264, right by TC Dole / Mego and close to Rušonu, Prūšu, Malnavas, Aglonas, Višķu, and Lokomotīves streets, with free private entrance parking.' },
+        { question: 'What are bio-perm and hair botox / keratin prices?', answer: 'Bio-perm is 45.00 - 75.00 € depending on hair length, and GLOBAL keratin straightening starts from 55.00 € alongside hair botox care consultations.' }
       ]
     },
     relatedArticleIds: ['beauty-salon-kengarags', 'haircare', 'hair-loss', 'keratin-vs-botox']
@@ -124,34 +124,34 @@ export const THEMATIC_SERVICES_SEO: Record<ServiceSectionId, ThematicServiceSeo>
       en: 'Manicure & Pedicure Riga'
     },
     titles: {
-      lv: 'Manikīrs un Pedikīrs Rīgā – Gēllaka, Aparātu Pedikīrs | Aneri',
-      ru: 'Маникюр и Педикюр в Риге – Гель-лак, Аппаратный | Салон Aneri',
-      en: 'Manicure & Pedicure in Riga – Gelish & Hardware Pedicure | Aneri'
+      lv: 'Manikīrs un Pedikīrs Ķengaragā, Rīgā – Gelish no 20 € | Aneri',
+      ru: 'Маникюр в Риге и Кенгарагсе – Гель-лак от 20 €, Педикюр | Aneri',
+      en: 'Manicure & Pedicure Riga (Kengarags) – Gelish from 20 € | Aneri'
     },
     descriptions: {
-      lv: 'Profesionāls manikīrs un pedikīrs Rīgā: Gelish pārklājums no 20 €, klasiskais un aparātu pedikīrs, vīriešu pedikīrs. Ērta stāvvieta, +371 27580047.',
-      ru: 'Маникюр и педикюр в Риге: стойкое покрытие Gelish, аппаратный и классический педикюр, мужской уход. Стерильность и бесплатная парковка. +371 27580047.',
-      en: 'Clean, long-lasting manicure and hardware pedicure in Riga: Gelish polish, French manicure, men\'s nail care. Free parking at Latgales iela 264.'
+      lv: 'Manikīrs un pedikīrs Ķengaragā, Rīgā (Latgales iela 264, bij. Maskavas): Gelish no 20 €, ar gēllaku 28 €, aparātu pedikīrs 30–32 €. 7. un 14. tramvajs, bezmaksas stāvvieta.',
+      ru: 'Маникюр в Риге и Кенгарагсе (ул. Латгалес 264, бывш. Маскавас): классический от 16 €, экспресс гель-лак от 20 €, с покрытием 28 €, мужской маникюр 20 €, педикюр 30–32 €. Парковка у входа.',
+      en: 'Manicure and hardware pedicure in Kengarags, Riga (Latgales iela 264, ex-Maskavas): Gelish from 20 €, classic + Gelish 28 €, pedicure 30–32 €. Trams 7 & 14, free parking.'
     },
     keywords: {
-      lv: 'manikīrs Rīgā, gēllaka Rīga, aparātu pedikīrs Rīga, vīriešu manikīrs Rīgā, pedikīrs cenas Rīga',
-      ru: 'маникюр Рига, гель-лак в Риге, аппаратный педикюр Рига, мужской педикюр Рига, цены маникюр',
-      en: 'manicure Riga, gel polish Riga, hardware pedicure Riga, nail salon Riga'
+      lv: 'manikīrs Ķengaragā, manikīrs Rīgā, gēllaka Ķengarags, aparātu pedikīrs Rīga, Latgales iela 264, bijusī Maskavas iela, Rušonu, Prūšu',
+      ru: 'маникюр, маникюр Кенгарагс, маникюр Рига, маникюр Латгалес Маскавас, гель-лак Кенгарагс, аппаратный педикюр Рига, мужской маникюр Рига',
+      en: 'manicure Kengarags, manicure Riga, gel polish Riga, hardware pedicure Riga, Latgales iela 264, former Maskavas iela'
     },
     h1: {
       lv: 'Manikīrs un Pedikīrs Rīgā – Gelish un Aparātu Kopšana',
-      ru: 'Маникюр и Педикюр в Риге – Гель-лак и Аппаратный Уход',
+      ru: 'Маникюр и Педикюр в Риге (Кенгарагс) – Гель-лак и Уход',
       en: 'Manicure & Pedicure in Riga – Gelish & Hardware Care'
     },
     subtitles: {
-      lv: 'Sterili instrumenti, noturīga gēllaka 3–4 nedēļas un brīva bezmaksas stāvvieta visiem Rīgas klientiem.',
-      ru: 'Стерильные инструменты, стойкость гель-лака 3–4 недели и бесплатная парковка для гостей со всей Риги.',
-      en: 'Medical-grade sterilization, 3–4 week Gelish wear, and free parking right outside for guests from across Riga.'
+      lv: 'Sterili instrumenti, noturīga gēllaka 3–4 nedēļas un bezmaksas stāvvieta Latgales ielā 264 (bij. Maskavas).',
+      ru: 'Стерильные инструменты, аккуратный маникюр, стойкий гель-лак 3–4 недели и парковка на ул. Латгалес 264 (бывш. Маскавас).',
+      en: 'Medical-grade sterilization, 3–4 week Gelish wear, and free parking at Latgales iela 264 (formerly Maskavas iela).'
     },
     intro: {
-      lv: 'Mūsu nagu kopšanas kabinets Rīgā piedāvā klasisko, vīriešu un ekspress manikīru, Gelish pārklājumu, franču manikīru, kā arī klasisko un aparātu pedikīru. Rūpīga instrumentu dezinfekcija un pārbaudīti materiāli nodrošina perfektu rezultātu bez pārmaksām.',
-      ru: 'Кабинет ногтевого сервиса Salons Aneri приглашает жителей всей Риги на классический и мужской маникюр, стойкое покрытие гель-лаком (Gelish), френч, а также классический и аппаратный педикюр. Все инструменты проходят строгую стерилизацию.',
-      en: 'Our nail studio welcomes guests from all over Riga for classic manicure, long-wear Gelish, French nails, and hygienic hardware or classic pedicure.'
+      lv: 'Mūsu nagu kopšanas kabinets Ķengaragā (Latgales iela 264, bijusī Maskavas iela 264 — blakus Rušonu, Prūšu, Malnavas un Aglonas ielai) piedāvā klasisko, vīriešu un ekspress manikīru, Gelish pārklājumu un aparātu pedikīru. Rūpīga instrumentu dezinfekcija un godīgas cenas bez centra uzcenojuma.',
+      ru: 'Кабинет ногтевого сервиса Salons Aneri (ул. Латгалес 264, бывшая ул. Маскавас 264, рядом с улицами Rušonu, Prūšu, Malnavas и Aglonas) приглашает на классический и мужской маникюр, стойкий гель-лак Gelish (от 20 €), френч и аппаратный педикюр. Инструменты проходят полную медицинскую стерилизацию.',
+      en: 'Our nail studio at Latgales iela 264 (ex-Maskavas, minutes from Rušonu, Prūšu, Malnavas & Aglonas streets) welcomes guests for classic manicure, long-wear Gelish, French nails, and hygienic hardware pedicure.'
     },
     highlights: {
       lv: [
@@ -200,34 +200,34 @@ export const THEMATIC_SERVICES_SEO: Record<ServiceSectionId, ThematicServiceSeo>
       en: 'Cosmetology Riga'
     },
     titles: {
-      lv: 'Kosmetoloģija Rīgā – Sejas Tīrīšana, Pīlingi, PRX-T33 | Aneri',
-      ru: 'Косметология в Риге – Чистка Лица, Пилинги PRX-T33 | Aneri',
-      en: 'Cosmetology in Riga – Facial Cleansing & Peels | Aneri Salon'
+      lv: 'Kosmetologs Ķengaragā, Rīgā – Sejas Tīrīšana no 40 €, PRX-T33 | Aneri',
+      ru: 'Чистка лица у косметолога в Риге (от 40 €) – Пилинги, PRX-T33 | Aneri',
+      en: 'Cosmetologist in Riga – Facial from 40 €, PRX-T33 | Aneri'
     },
     descriptions: {
-      lv: 'Kosmetologs Rīgā: ultraskaņas un mehāniskā sejas tīrīšana, PRX-T33, mandeļu pīlings, mezoterapija, kriomasāža. Bezmaksas konsultācija un stāvvieta.',
-      ru: 'Косметолог в Риге: ультразвуковая и комбинированная чистка лица, пилинг PRX-T33, мезотерапия, криомассаж, прокол ушей. Бесплатная парковка. +371 27580047.',
-      en: 'Facial cleansing, PRX-T33 and almond peels, mesotherapy, cryotherapy, and ear piercing in Riga with free private parking.'
+      lv: 'Kosmetoloģija Rīgā (Latgales iela 264, bij. Maskavas): bezmaksas konsultācija, US sejas tīrīšana no 40 €, pīlingi, PRX-T33 (60 €), mezoterapija. 7. un 14. tramvajs, bezmaksas stāvvieta.',
+      ru: 'Чистка лица у косметолога в Риге и Кенгарагсе (ул. Латгалес 264, бывш. Маскавас): УЗ и комбинированная чистка от 40 €, бесплатная консультация 15 мин, PRX-T33. Парковка у входа.',
+      en: 'Cosmetology in Riga (Latgales iela 264, ex-Maskavas) with free 15-min consultation: US facial cleansing from 40 €, PRX-T33 (60 €) & peels. Free parking.'
     },
     keywords: {
-      lv: 'kosmetologs Rīgā, sejas tīrīšana Rīgā, PRX-T33 Rīga, pīlings Rīgā, ausu caurdūršana Rīgā',
-      ru: 'косметолог в Риге, чистка лица Рига, пилинг PRX-T33 Рига, мезотерапия Рига, прокол ушей Рига',
-      en: 'cosmetologist Riga, facial cleansing Riga, PRX-T33 peel Riga, mesotherapy Riga'
+      lv: 'kosmetologs Ķengaragā, kosmetologs Rīgā, sejas tīrīšana Rīgā, PRX-T33 Rīga, Latgales iela 264, bijusī Maskavas iela, Rušonu, Prūšu',
+      ru: 'чистка лица у косметолога, чистка лица у косметолога Рига, косметолог Кенгарагс, косметолог Латгалес Маскавас, УЗ чистка лица Рига, пилинг PRX-T33 Рига',
+      en: 'cosmetologist Kengarags, cosmetologist Riga, facial cleansing Riga, PRX-T33 peel Riga, Latgales iela 264'
     },
     h1: {
       lv: 'Kosmetoloģija Rīgā – Sejas Tīrīšana un Pīlingi',
-      ru: 'Косметология в Риге – Чистка Лица, Пилинги и Мезотерапия',
+      ru: 'Чистка лица у косметолога, Пилинги и Уход в Риге',
       en: 'Cosmetology in Riga – Facial Cleansing & Peels'
     },
     subtitles: {
-      lv: 'Sertificēts kosmetologs Rīgā ar individuālu pieeju, bezmaksas konsultāciju un brīvu stāvvietu.',
-      ru: 'Сертифицированный косметолог в Риге: бесплатная 15-минутная консультация и удобная парковка.',
-      en: 'Certified aesthetic cosmetology with complimentary consultation and free parking in Riga.'
+      lv: 'Sertificēts kosmetologs Latgales ielā 264 (bij. Maskavas) ar bezmaksas 15 min konsultāciju un brīvu stāvvietu.',
+      ru: 'Сертифицированный косметолог в Кенгарагсе (ул. Латгалес 264, бывш. Маскавас): бесплатная 15-минутная консультация и парковка у входа.',
+      en: 'Certified aesthetic cosmetology at Latgales iela 264 (ex-Maskavas) with complimentary consultation and free parking.'
     },
     intro: {
-      lv: 'Salons Aneri kosmetoloģijas kabinetā visiem Rīgas iedzīvotājiem pieejama ultraskaņas un mehāniskā sejas tīrīšana, limfodrenāžas masāža, PRX-T33 biorevitalizācija, skābju pīlingi, mezoterapija un krio procedūras.',
-      ru: 'В кабинете косметологии Salons Aneri для клиентов со всей Риги проводятся ультразвуковая и комбинированная чистка лица, пилинги PRX-T33 / Cosmo Peel / Mela Peel, мезотерапия, криомассаж, удаление папиллом и прокол ушей.',
-      en: 'Offering ultrasound and combined facial cleansing, medical chemical peels including PRX-T33, mesotherapy, facial lymphatic drainage massage, and ear piercing.'
+      lv: 'Salons Aneri kosmetoloģijas kabinetā Ķengaragā (Latgales iela 264, bijusī Maskavas iela — ērti no Rušonu, Prūšu, Malnavas un Aglonas ielas) pieejama ultraskaņas un mehāniskā sejas tīrīšana no 40 €, limfodrenāžas masāža, PRX-T33, skābju pīlingi un mezoterapija.',
+      ru: 'Профессиональная чистка лица у косметолога в Salons Aneri (ул. Латгалес 264, бывшая ул. Маскавас 264, рядом с улицами Rušonu, Prūšu, Malnavas и Aglonas): ультразвуковая и комбинированная чистка лица от 40 €, пилинги PRX-T33 / Cosmo Peel / Mela Peel, мезотерапия, криомассаж и прокол ушей.',
+      en: 'At Latgales iela 264 (ex-Maskavas, near Rušonu, Prūšu, Malnavas & Aglonas streets), our cosmetologist offers ultrasound and combined facial cleansing, PRX-T33 medical peels, mesotherapy, and ear piercing.'
     },
     highlights: {
       lv: [
@@ -252,7 +252,7 @@ export const THEMATIC_SERVICES_SEO: Record<ServiceSectionId, ThematicServiceSeo>
         { question: 'Vai veicat arī ausu caurdūršanu bērniem un pieaugušajiem?', answer: 'Jā, veicam sterilu ausu caurdūršanu: viens auskars 10.00 €, divi auskari 15.00 €.' }
       ],
       ru: [
-        { question: 'Какую чистку лица выбрать — ультразвуковую или комбинированную?', answer: 'Косметолог оценивает состояние кожи на бесплатной консультации (15 мин) и подбирает оптимальный вариант.' },
+        { question: 'Как проходит чистка лица у косметолога и какая лучше?', answer: 'Чистка лица у косметолога начинается с бесплатной 15-минутной консультации, после чего подбирается мягкая ультразвуковая (40.00 €) или комбинированная чистка (45.00 €).' },
         { question: 'Делаете ли вы прокол ушей?', answer: 'Да, стерильный прокол ушей: одна серьга 10.00 €, две серьги 15.00 €.' }
       ],
       en: [
@@ -275,19 +275,19 @@ export const THEMATIC_SERVICES_SEO: Record<ServiceSectionId, ThematicServiceSeo>
       en: 'Permanent Makeup Riga'
     },
     titles: {
-      lv: 'Permanentais Grims Rīgā – Uzacis, Lūpas, Acu Līnija | Aneri',
-      ru: 'Перманентный Макияж в Риге – Брови, Губы, Стрелки | Aneri',
-      en: 'Permanent Makeup in Riga – Brows, Lips & Eyeliner | Aneri Salon'
+      lv: 'Permanentais Grims Rīgā (130 €) – Uzacis, Lūpas | Aneri',
+      ru: 'Перманентный Макияж в Риге (130 €) – Брови, Губы | Aneri',
+      en: 'Permanent Makeup in Riga (130 €) – Brows & Lips | Aneri'
     },
     descriptions: {
-      lv: 'Permanentais grims Rīgā: dabīgas uzacis, lūpas un skropstu līnija (130 €). Augstas kvalitātes pigmenti, sterilums, bezmaksas stāvvieta. +371 27580047.',
-      ru: 'Перманентный макияж в Риге: естественные брови, губы, межресничка и стрелки с растушевкой (130 €). Стерильно, бесплатная парковка. +371 27580047.',
-      en: 'Natural-looking permanent makeup in Riga for eyebrows, lips, and lash line (130 €) with free private parking at Salons Aneri.'
+      lv: 'Permanentais grims Rīgā par vienotu cenu 130 €: dabīgas uzacis, lūpas un skropstu līnija. Korekcija 90 €. 12–15 min no centra, 7. tramvajs un bezmaksas stāvvieta.',
+      ru: 'Перманентный макияж в Риге по честной цене 130 €: естественные брови, губы и межресничка. Коррекция 90 €. 12–15 мин от центра, трамвай 7 и бесплатная парковка.',
+      en: 'Natural permanent makeup in Riga for a clear 130 € flat price: eyebrows, lips & lash line. Easy 12–15 min access from city center plus free private parking.'
     },
     keywords: {
-      lv: 'permanentais grims Rīgā, uzacu permanentais Rīgā, lūpu permanentais grims Rīga, starpskropstu līnija',
-      ru: 'перманентный макияж Рига, татуаж бровей Рига, перманент губ Рига, межресничка Рига',
-      en: 'permanent makeup Riga, eyebrow microblading Riga, lip blush Riga'
+      lv: 'permanentais grims Ķengaragā, permanentais grims Rīgā, uzacu permanentais Rīgā, Latgales iela 264, bijusī Maskavas iela, Rušonu, Prūšu',
+      ru: 'перманентный макияж Кенгарагс, перманентный макияж Рига, татуаж бровей Латгалес Маскавас, перманент губ Рига, межресничка Рига',
+      en: 'permanent makeup Kengarags, permanent makeup Riga, eyebrow microblading Riga, lip blush Riga, Latgales iela 264, ex-Maskavas'
     },
     h1: {
       lv: 'Permanentais Grims Rīgā – Uzacis, Lūpas un Skropstu Līnija',
@@ -295,14 +295,14 @@ export const THEMATIC_SERVICES_SEO: Record<ServiceSectionId, ThematicServiceSeo>
       en: 'Permanent Makeup in Riga – Eyebrows, Lips & Eyeliner'
     },
     subtitles: {
-      lv: 'Harmoniska forma, mūsdienīgi ēnojumi un ērti sasniedzams salons Rīgā ar bezmaksas autostāvvietu.',
-      ru: 'Естественный оттенок, мягкая растушевка и удобный салон в Риге с бесплатной парковкой у дверей.',
-      en: 'Soft, natural pigment work in Riga with strict hygiene and complimentary client parking.'
+      lv: 'Harmoniska forma, mūsdienīgi ēnojumi un ērts salons Latgales ielā 264 (bij. Maskavas) ar bezmaksas stāvvietu.',
+      ru: 'Естественный оттенок, мягкая растушевка и уютный салон на ул. Латгалес 264 (бывш. Маскавас) с парковкой у дверей.',
+      en: 'Soft, natural pigment work at Latgales iela 264 (ex-Maskavas) with strict hygiene and complimentary client parking.'
     },
     intro: {
-      lv: 'Piedāvājam ilgnoturīgu permanento grimu uzacīm, lūpām, starpskropstu līnijai un dekoratīvu ēnojumu. Meistare rūpīgi saskaņo formu un toni, lai rezultāts izskatītos dabiski un kopti 1–2 gadus.',
-      ru: 'В Salons Aneri на перманентный макияж приезжают со всей Риги: мы создаём естественные брови, сочные губы, чёткую межресничку и декоративные стрелки с растушевкой на сертифицированных пигментах.',
-      en: 'Aneri Salon provides bespoke permanent makeup across eyebrows, lips, and lash line, attracting guests across Riga looking for balanced, natural results.'
+      lv: 'Piedāvājam ilgnoturīgu permanento grimu uzacīm, lūpām un starpskropstu līnijai Latgales ielā 264 (bijusī Maskavas iela 264, netālu no Rušonu, Prūšu, Malnavas un Aglonas ielas). Meistare rūpīgi saskaņo formu un toni dabiskam rezultātam 1–2 gadu garumā.',
+      ru: 'В Salons Aneri (ул. Латгалес 264, бывшая ул. Маскавас 264, рядом с Rušonu, Prūšu, Malnavas и Aglonas) на перманентный макияж приезжают со всей Риги: естественные брови, сочные губы и межресничка по единой цене 130.00 €.',
+      en: 'At Latgales iela 264 (formerly Maskavas iela 264, near Rušonu, Prūšu, Malnavas & Aglonas streets), Aneri Salon provides bespoke permanent makeup across eyebrows, lips, and lash line for a flat 130.00 € price.'
     },
     highlights: {
       lv: [
@@ -350,34 +350,34 @@ export const THEMATIC_SERVICES_SEO: Record<ServiceSectionId, ThematicServiceSeo>
       en: 'Waxing Riga'
     },
     titles: {
-      lv: 'Vaksācija Rīgā – Dziļais Bikini, Kājas, Rokas | Salons Aneri',
-      ru: 'Ваксация в Риге – Глубокое Бикини, Ноги, Руки | Салон Aneri',
-      en: 'Waxing in Riga – Full Legs, Bikini & Face | Aneri Salon'
+      lv: 'Vaksācija Rīgā, Ķengaragā (no 7 €) – Dziļais Bikini, Kājas | Aneri',
+      ru: 'Ваксация в Риге и Кенгарагсе (от 7 €) – Глубокое Бикини | Aneri',
+      en: 'Waxing Riga (from 7 €) – Bikini, Legs & Face Depilation | Aneri'
     },
     descriptions: {
-      lv: 'Vaksācija Rīgā visām zonām: seja no 7 €, kājas, rokas, klasiskais un dziļais bikini (25–30 €). Ātri, saudzīgi un ar bezmaksas stāvvietu.',
-      ru: 'Депиляция воском (ваксация) в Риге: лицо от 7 €, подмышки, руки, ноги, классическое и глубокое бикини. Деликатно, быстро и бесплатно у входа. +371 27580047.',
-      en: 'Gentle, hygienic waxing depilation in Riga across face, underarms, arms, legs, and classic/deep bikini with free client parking.'
+      lv: 'Vaksācija Ķengaragā, Rīgā (Latgales iela 264, bij. Maskavas): seja no 7 €, paduses 10–12 €, kājas 15–25 €, dziļais bikini 25–30 €. 7. un 14. tramvajs, bezmaksas stāvvieta.',
+      ru: 'Депиляция воском в Риге (ул. Латгалес 264, бывш. Маскавас): лицо от 7 €, подмышки 10–12 €, ноги 15–25 €, глубокое бикини 25–30 €. Трамваи 7 и 14, парковка у входа.',
+      en: 'Fast, gentle waxing in Riga (Latgales iela 264, ex-Maskavas, Kengarags): face from 7 €, underarms 10–12 €, full legs 18–25 €, deep bikini 25–30 €. Trams 7 & 14, free parking.'
     },
     keywords: {
-      lv: 'vaksācija Rīgā, dziļais bikini Rīgā, vaksācija cenas Rīga, kāju vaksācija',
-      ru: 'ваксация в Риге, глубокое бикини Рига, депиляция воском Рига цены',
-      en: 'waxing Riga, brazilian bikini wax Riga, leg waxing Riga'
+      lv: 'vaksācija Ķengaragā, vaksācija Rīgā, dziļais bikini Rīgā, Latgales iela 264, bijusī Maskavas iela, Rušonu, Prūšu',
+      ru: 'ваксация Кенгарагс, ваксация в Риге, депиляция Латгалес Маскавас, глубокое бикини Рига, депиляция воском Рига цены',
+      en: 'waxing riga, waxing kengarags, brazilian bikini wax riga, leg waxing riga, latgales iela 264, former maskavas iela'
     },
     h1: {
       lv: 'Vaksācija Rīgā – Saudzīga Gluda Āda Visām Zonām',
       ru: 'Ваксация в Риге – Гладкая Кожа и Бережная Депиляция',
-      en: 'Waxing in Riga – Smooth Skin Across All Zones'
+      en: 'Waxing Riga – Fast, Gentle Hair Removal for All Zones'
     },
     subtitles: {
-      lv: 'Ātras un delikātas procedūras ar kvalitatīvu vasku, klientiem no visas Rīgas ar bezmaksas stāvvietu.',
-      ru: 'Аккуратные процедуры качественным воском для клиентов со всей Риги — быстро, чисто и с бесплатной парковкой.',
-      en: 'Fast, gentle wax depilation using soothing formulas with free private parking in Riga.'
+      lv: 'Ātras un delikātas procedūras Latgales ielā 264 (bij. Maskavas) ar bezmaksas stāvvietu klientiem no visas Rīgas.',
+      ru: 'Аккуратные процедуры качественным воском на ул. Латгалес 264 (бывш. Маскавас) с бесплатной парковкой у входа.',
+      en: 'Hygienic waxing in Riga (Latgales iela 264, ex-Maskavas) — 12–15 min from city center via Trams 7 & 14 with free client parking.'
     },
     intro: {
-      lv: 'Salons Aneri piedāvā pilnu vaksācijas pakalpojumu klāstu Rīgā: sejas zonai, padusēm, rokām, kājām un bikini zonai. Strādājam ar vienreizlietojamiem materiāliem un nomierinošu pēcapstrādi komfortablam rezultātam.',
-      ru: 'В салоне Aneri в Риге выполняется бережная восковая депиляция любых зон: лицо, подмышки, руки, ноги до колен и по всей длине, классическое и глубокое бикини с одноразовыми материалами и успокаивающим уходом.',
-      en: 'Aneri Salon offers complete waxing hair removal in Riga for face, arms, underarms, half/full legs, and classic or deep bikini using single-use hygienic supplies.'
+      lv: 'Salons Aneri piedāvā pilnu vaksācijas pakalpojumu klāstu Ķengaragā un Rīgā (Latgales iela 264, bijusī Maskavas iela — blakus Rušonu, Prūšu, Malnavas un Aglonas ielai): sejas zonai, padusēm, rokām, kājām un bikini zonai.',
+      ru: 'В салоне Aneri (ул. Латгалес 264, бывшая ул. Маскавас 264, рядом с улицами Rušonu, Prūšu, Malnavas и Aglonas) выполняется бережная восковая депиляция любых зон: лицо от 7 €, подмышки, ноги, классическое и глубокое бикини.',
+      en: 'Aneri Salon provides smooth waxing in Riga at Latgales iela 264 (formerly Maskavas iela 264, near Rušonu, Prūšu, Malnavas & Aglonas streets) covering face, underarms, arms, half/full legs, and classic or deep bikini with single-use supplies.'
     },
     highlights: {
       lv: [
@@ -425,19 +425,19 @@ export const THEMATIC_SERVICES_SEO: Record<ServiceSectionId, ThematicServiceSeo>
       en: 'Solarium Riga'
     },
     titles: {
-      lv: 'Solārijs Rīgā – Ergoline Open Air un Abonementi | Aneri',
-      ru: 'Солярий в Риге – Ergoline Open Air и Абонементы | Aneri',
-      en: 'Solarium Tanning in Riga – Ergoline Open Air & Passes | Aneri Salon'
+      lv: 'Solārijs Rīgā (no 4 €) – Ergoline Open Air, 10x -30% | Aneri',
+      ru: 'Солярий в Риге (от 4 €) – Ergoline Open Air, 10x -30% | Aneri',
+      en: 'Solarium Riga (from 4 €) – Ergoline Open Air, 10x -30% | Aneri'
     },
     descriptions: {
-      lv: 'Ergoline Open Air solārijs Rīgā no 4.00 € par seansu vai izdevīgi 10x abonementi (-30%). Plašs atvērtā tipa dizains, jaunas lampas un bezmaksas stāvvieta.',
-      ru: 'Солярий Ergoline Open Air в Риге: от 4.00 € за сеанс, абонементы на 10 посещений со скидкой 30%. Открытая конструкция без ощущения тесноты, новые лампы и бесплатная парковка.',
-      en: 'Ergoline Open Air solarium tanning in Riga from 4.00 € per session or 10-visit passes (-30% off) with spacious open-canopy comfort and free parking.'
+      lv: 'Ergoline Open Air solārijs Rīgā no 4.00 € (6–24 min) vai 10x abonementi no 28 € (-30%). Atvērts kupols, jaunas lampas, strādājam bez brīvdienām, bezmaksas stāvvieta.',
+      ru: 'Солярий Ergoline Open Air в Риге от 4.00 € (6–24 мин) или абонемент на 10 раз от 28 € (-30%). Открытый купол, новые лампы, без выходных, бесплатная парковка.',
+      en: 'Ergoline Open Air tanning in Riga from 4.00 € or 10x passes from 28 € (-30%). Open-canopy comfort, EU-standard lamps, open 7 days with free parking.'
     },
     keywords: {
-      lv: 'solārijs Rīgā, Ergoline Open Air Rīga, solārija abonements Rīgā, sauļošanās Rīga',
-      ru: 'солярий в Риге, Ergoline Open Air Рига, абонемент в солярий Рига',
-      en: 'solarium Riga, Ergoline Open Air Riga, tanning studio Riga'
+      lv: 'solārijs Ķengaragā, solārijs Rīgā, Ergoline Open Air Rīga, solārija abonements Rīgā, Latgales iela 264, bijusī Maskavas iela, Rušonu, Prūšu',
+      ru: 'солярий Кенгарагс, солярий в Риге, солярий Латгалес Маскавас, Ergoline Open Air Рига, абонемент в солярий Рига',
+      en: 'solarium Kengarags, solarium Riga, Ergoline Open Air Riga, tanning studio Riga, Latgales iela 264, ex-Maskavas'
     },
     h1: {
       lv: 'Solārijs Rīgā – Ergoline Open Air un Izdevīgi Abonementi',
@@ -445,14 +445,14 @@ export const THEMATIC_SERVICES_SEO: Record<ServiceSectionId, ThematicServiceSeo>
       en: 'Solarium in Riga – Ergoline Open Air & Value Passes'
     },
     subtitles: {
-      lv: 'Vienmērīgs un drošs iedegums atvērtā dizaina Ergoline Open Air solārijā ar bezmaksas stāvvietu.',
-      ru: 'Ровный золотистый загар в просторном солярии Ergoline Open Air с бесплатной парковкой у входа.',
-      en: 'Even, radiant tan in our open-canopy Ergoline Open Air unit with free parking.'
+      lv: 'Vienmērīgs iedegums atvērtā dizaina Ergoline Open Air solārijā Latgales ielā 264 (bij. Maskavas) ar bezmaksas stāvvietu.',
+      ru: 'Ровный золотистый загар в просторном солярии Ergoline Open Air на ул. Латгалес 264 (бывш. Маскавас) с парковкой у входа.',
+      en: 'Even, radiant tan in our open-canopy Ergoline Open Air unit at Latgales iela 264 (ex-Maskavas) with free parking.'
     },
     intro: {
-      lv: 'Salons Aneri piedāvā Ergoline Open Air solāriju ar atvērtu augšējo kupolu bez slēgtas telpas sajūtas un ar regulāri mainītām lampām atbilstoši ES drošības prasībām. Pieejami seansi no 6 līdz 24 minūtēm, kā arī 10 reižu abonementi.',
-      ru: 'В Salons Aneri установлен комфортный солярий Ergoline Open Air (Open Sun): благодаря открытому куполу нет ощущения замкнутого пространства, а лампы регулярно меняются по нормам ЕС. Доступны сеансы от 6 до 24 минут и абонементы на 10 посещений.',
-      en: 'Our Ergoline Open Air (Open Sun) unit delivers open-canopy comfort without feeling enclosed, maintaining strict EU lamp standards for sessions from 6 to 24 minutes.'
+      lv: 'Salons Aneri piedāvā Ergoline Open Air solāriju Latgales ielā 264 (bijusī Maskavas iela 264, blakus Rušonu, Prūšu, Malnavas un Aglonas ielai) ar atvērtu augšējo kupolu un regulāri mainītām lampām atbilstoši ES drošības prasībām. Pieejami seansi no 6 līdz 24 minūtēm un 10x abonementi.',
+      ru: 'В Salons Aneri (ул. Латгалес 264, бывшая ул. Маскавас 264, рядом с Rušonu, Prūšu, Malnavas и Aglonas) установлен просторный солярий Ergoline Open Air с открытым куполом и лампами по нормам ЕС. Доступны сеансы 6–24 мин и абонементы на 10 посещений.',
+      en: 'Located at Latgales iela 264 (formerly Maskavas iela 264, near Rušonu, Prūšu, Malnavas & Aglonas streets), our Ergoline Open Air (Open Sun) unit delivers open-canopy tanning under strict EU lamp standards.'
     },
     highlights: {
       lv: [
@@ -672,69 +672,69 @@ export interface StaticPageSeo {
 export const STATIC_PAGES_SEO: Record<'home' | 'prices' | 'gallery' | 'faq' | 'terms' | 'privacy', StaticPageSeo> = {
   home: {
     lv: {
-      title: 'Salons Aneri – Frizētava, Manikīrs un Skaistumkopšana Rīgā',
-      description: 'Skaistumkopšanas salons Rīgā (Latgales iela 264, Ķengarags) ar bezmaksas stāvvietu. Frizētava, manikīrs, Gelish, kosmetoloģija, vaksācija un solārijs.',
-      h1: 'Skaistuma māksla Rīgā — Salons Aneri'
+      title: 'Salons Aneri Ķengaragā, Rīgā – Frizētava no 14 €, Manikīrs, Solārijs',
+      description: 'Frizētava un skaistumkopšanas salons Ķengaragā, Rīgā (Latgales iela 264, 7. un 14. tramvajs, bezmaksas stāvvieta). Griezumi no 14 €, bio-ilgviļņi, matu botokss, Gelish no 20 €, PRX-T33 un Ergoline Open Air.',
+      h1: 'Skaistuma māksla Ķengaragā un Rīgā — Salons Aneri'
     },
     ru: {
-      title: 'Салон Aneri – Парикмахерская, Маникюр и Солярий в Риге',
-      description: 'Салон красоты в Риге (ул. Латгалес 264) с бесплатной парковкой и прямым 7-м трамваем. Стрижки, Airtouch, маникюр гель-лаком, косметология и солярий.',
-      h1: 'Salons Aneri — Салон красоты в Риге'
+      title: 'Парикмахерская Кенгарагс, Рига (от 14 €) – Salons Aneri | Маникюр',
+      description: 'Парикмахерская и салон красоты в Кенгарагсе, Рига (ул. Латгалес 264, трамваи 7 и 14, бесплатная парковка). Стрижки от 14 €, био-завивка 45–75 €, маникюр от 20 €, чистка лица и солярий.',
+      h1: 'Salons Aneri — Парикмахерская и Салон красоты в Кенгарагсе, Рига'
     },
     en: {
-      title: 'Aneri Salon – Hair Salon, Manicure & Beauty Studio in Riga',
-      description: 'Full-service beauty salon in Riga (Latgales iela 264) with free parking. Haircuts, Airtouch, manicure, pedicure, permanent makeup, waxing, and solarium.',
-      h1: 'Aneri Salon – Beauty & Hair Care in Riga'
+      title: 'Aneri Salon Kengarags, Riga – Haircuts from 14 €, Manicure & Solarium',
+      description: 'Beauty & hair salon in Kengarags, Riga (Latgales iela 264, Trams 7 & 14, free private parking). Haircuts from 14 €, bio-perm 45–75 €, Gelish from 20 €, waxing Riga, PRX-T33 & Ergoline Open Air.',
+      h1: 'Aneri Salon – Beauty & Hair Care in Kengarags, Riga'
     }
   },
   prices: {
     lv: {
-      title: 'Cenrādis – Frizētava, Manikīrs, Solārijs Rīgā | Salons Aneri',
-      description: 'Pilns Salons Aneri pakalpojumu cenrādis Rīgā. Matu griezumi, Airtouch, Gelish manikīrs, pedikīrs, kosmetoloģija, permanentais grims, vaksācija un solārijs.',
-      h1: 'Pakalpojumu Cenrādis – Salons Aneri Rīgā'
+      title: 'Cenrādis Ķengaragā un Rīgā – Griezumi no 14 €, Gelish no 20 € | Aneri',
+      description: 'Pilns Salons Aneri cenrādis Ķengaragā, Rīgā bez centra uzcenojuma: frizētava no 14 €, Gelish no 20 €, sejas tīrīšana no 40 €, solārijs no 4 €. Bezmaksas stāvvieta pie ieejas.',
+      h1: 'Pakalpojumu Cenrādis – Salons Aneri Ķengaragā, Rīgā'
     },
     ru: {
-      title: 'Прайс-лист и Цены – Парикмахерская и Маникюр в Риге | Aneri',
-      description: 'Полный прайс-лист салона Aneri в Риге: женские, мужские и детские стрижки, окрашивание, маникюр гель-лак, педикюр, ваксация и солярий.',
-      h1: 'Цены на услуги салона Aneri в Риге'
+      title: 'Цены в Кенгарагсе, Рига – Стрижки от 14 €, Гель-лак от 20 € | Aneri',
+      description: 'Честный прайс-лист Salons Aneri в Кенгарагсе, Рига без наценок центра: стрижки от 14 €, маникюр гель-лак от 20 €, чистка лица от 40 €, солярий от 4 €. Парковка у входа.',
+      h1: 'Цены на услуги салона Aneri в Кенгарагсе, Рига'
     },
     en: {
-      title: 'Price List – Hair Salon, Manicure & Solarium Riga | Aneri',
-      description: 'Full beauty service price list at Aneri Salon in Riga: haircuts, coloring, manicure, pedicure, facial peels, permanent makeup, waxing, and tanning.',
-      h1: 'Our Pricing – Aneri Salon Riga'
+      title: 'Price List Kengarags, Riga – Cuts from 14 €, Gelish from 20 € | Aneri',
+      description: 'Transparent Aneri Salon pricing in Kengarags, Riga without center markups: haircuts from 14 €, Gelish from 20 €, facials from 40 €, solarium from 4 €. Free parking.',
+      h1: 'Our Pricing – Aneri Salon Kengarags, Riga'
     }
   },
   gallery: {
     lv: {
       title: 'Darbu Galerija – Frizūras, Krāsošana un Manikīrs | Aneri Rīga',
-      description: 'Salona Aneri meistaru darbu galerija Rīgā: Airtouch krāsošanas rezultāti, matu griezumi, gēllakas manikīrs un permanentais grims.',
+      description: 'Salona Aneri meistaru darbu galerija Ķengaragā, Rīgā: Airtouch krāsošanas rezultāti, matu griezumi, gēllakas manikīrs un permanentais grims.',
       h1: 'Mūsu Darbu Galerija'
     },
     ru: {
       title: 'Галерея Работ – Окрашивание, Стрижки, Маникюр | Салон Aneri Рига',
-      description: 'Фотографии работ мастеров салона красоты Aneri в Риге: сложные окрашивания, стрижки, маникюр гель-лаком и оформление бровей.',
+      description: 'Фотографии работ мастеров салона красоты Aneri в Кенгарагсе, Рига: сложные окрашивания, стрижки, маникюр гель-лаком и оформление бровей.',
       h1: 'Галерея наших работ'
     },
     en: {
       title: 'Work Gallery – Hair Coloring, Haircuts & Nails | Aneri Riga',
-      description: 'Real portfolio photos from Aneri Salon in Riga showcasing haircuts, Airtouch color transitions, manicures, and beauty treatments.',
+      description: 'Real portfolio photos from Aneri Salon in Kengarags, Riga showcasing haircuts, Airtouch color transitions, manicures, and beauty treatments.',
       h1: 'Our Work Gallery'
     }
   },
   faq: {
     lv: {
-      title: 'Biežie Jautājumi – Adrese, Bezmaksas Stāvvieta, Cenas | Aneri',
-      description: 'Atbildes uz jautājumiem par Salons Aneri Rīgā: kā atbraukt, bezmaksas autostāvvieta, darba laiks, Airtouch, Gelish noturība un pieraksts.',
-      h1: 'Biežie Jautājumi – Salons Aneri Rīga'
+      title: 'Biežie Jautājumi – Latgales 264 (bij. Maskavas), Ķengarags | Aneri',
+      description: 'Kur atrodas salons Latgales ielā 264 (bijusī Maskavas iela) un tuvējās Ķengaraga ielas (Rušonu, Prūšu, Malnavas, Aglonas), 7. un 14. tramvajs, bio-ilgviļņu cenas un bezmaksas stāvvieta.',
+      h1: 'Biežie Jautājumi – Salons Aneri Ķengarags, Rīga'
     },
     ru: {
-      title: 'Частые Вопросы – Парковка, Проезд, Услуги и Цены | Aneri Рига',
-      description: 'Ответы на популярные вопросы о салоне Aneri в Риге: бесплатная парковка на Латгалес 264, 7-й трамвай, оплата, маникюр и окрашивание.',
-      h1: 'Частые Вопросы – Салон Aneri в Риге'
+      title: 'Частые Вопросы – Латгалес 264 (бывш. Маскавас), Кенгарагс | Aneri',
+      description: 'Ответы на вопросы: где находится парикмахерская на ул. Латгалес 264 (бывшая Маскавас), соседние улицы Кенгарагса (Rušonu, Prūšu, Malnavas, Aglonas), трамваи 7 и 14, парковка и цены.',
+      h1: 'Частые Вопросы – Салон Aneri Кенгарагс, Рига'
     },
     en: {
-      title: 'FAQ – Location, Free Parking, Services & Booking | Aneri Riga',
-      description: 'Frequently asked questions about Aneri Salon in Riga: free private parking, public transit, pricing, Gelish wear, and booking by phone.',
+      title: 'FAQ – Latgales 264 (ex-Maskavas), Kengarags & Parking | Aneri Riga',
+      description: 'FAQ about Aneri Salon at Latgales iela 264 (formerly Maskavas iela) in Kengarags near Rušonu, Prūšu, Malnavas & Aglonas streets, Trams 7 & 14, free parking, and prices.',
       h1: 'Frequently Asked Questions'
     }
   },
@@ -868,10 +868,10 @@ export function getEdgeSeoPayload(pathname: string) {
   let description = STATIC_PAGES_SEO.home[lang].description;
   let keywords =
     lang === 'lv'
-      ? 'Salons Aneri, frizētava Rīgā, manikīrs Rīgā, solārijs Rīgā, bezmaksas stāvvieta, Ķengarags'
+      ? 'Salons Aneri, frizētava ķengarags, frizētava, frizētava Rīgā, bio ilgviļņi cenas, matu botokss, manikīrs Rīgā, Latgales iela 264, bijusī Maskavas iela, Ķengarags'
       : lang === 'ru'
-      ? 'Salons Aneri, парикмахерская в Риге, маникюр Рига, солярий Рига, бесплатная парковка, Кенгарагс'
-      : 'Salons Aneri, hair salon Riga, manicure Riga, beauty salon Riga, free parking';
+      ? 'Salons Aneri, парикмахерская кенгарагс, парикмахерская Латгалес Маскавас, маникюр, маникюр Рига, чистка лица у косметолога, био-завивка, бесплатная парковка, Кенгарагс'
+      : 'Salons Aneri, hair salon Kengarags, hair salon Riga, waxing riga, manicure Riga, bio-perm Riga, hair botox Riga, Latgales iela 264, free parking';
   let h1 = STATIC_PAGES_SEO.home[lang].h1;
   let lead = description;
   let robots = view === 'admin' ? 'noindex, nofollow' : 'index, follow';

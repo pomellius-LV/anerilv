@@ -24,6 +24,7 @@ import AdminPanel from './components/AdminPanel';
 import SnowOverlay from './components/SnowOverlay';
 import OffHoursCallModal from './components/OffHoursCallModal';
 import MobileCallDock from './components/MobileCallDock';
+import SiteFeedbackCard from './components/SiteFeedbackCard';
 import { dataService } from './services/dataService';
 import { isSalonOpenInRigaNow } from './utils/salonHours';
 
@@ -153,7 +154,7 @@ const App: React.FC = () => {
   }, [view]);
 
   // Reactive subscription to live dataService (D1 sync)
-  const [, setContentTick] = useState(0);
+  const [contentTick, setContentTick] = useState(0);
   useEffect(() => {
     return dataService.subscribe(() => {
       setContentTick(t => t + 1);
@@ -166,6 +167,7 @@ const App: React.FC = () => {
 
   useEffect(() => {
     dataService.fetchPublicSettings();
+    dataService.fetchPublicSeoOverrides();
   }, []);
 
   // Dynamic Client SEO Metadata & Scroll Restoration
@@ -208,6 +210,16 @@ const App: React.FC = () => {
       }
     }
 
+    const routePath = buildSeoUrl(lang, view, { serviceId, articleId });
+    if (view !== 'admin') {
+      const seoOverride = dataService.getSeoOverrideForPath(routePath);
+      if (seoOverride) {
+        if (seoOverride.title?.trim()) pageTitle = seoOverride.title.trim();
+        if (seoOverride.description?.trim()) pageDesc = seoOverride.description.trim();
+        if (seoOverride.keywords?.trim()) pageKeywords = seoOverride.keywords.trim();
+      }
+    }
+
     document.title = pageTitle;
     document.documentElement.lang = lang;
 
@@ -227,7 +239,7 @@ const App: React.FC = () => {
     updateOrCreateMeta('robots', view === 'admin' ? 'noindex, nofollow' : 'index, follow', true);
 
     const baseUrl = 'https://aneri.lv';
-    const currentUrl = baseUrl + buildSeoUrl(lang, view, { serviceId, articleId });
+    const currentUrl = baseUrl + routePath;
     const ogType = view === 'article' ? 'article' : 'website';
     const ogImage =
       view === 'service' && serviceId
@@ -282,7 +294,7 @@ const App: React.FC = () => {
     }
 
     prevViewRef.current = view;
-  }, [lang, view, articleId, serviceId]);
+  }, [lang, view, articleId, serviceId, contentTick]);
 
   if (view === 'admin') {
     return <AdminPanel setView={setView} />;
@@ -366,6 +378,11 @@ const App: React.FC = () => {
           />
         )}
       </main>
+
+      <SiteFeedbackCard
+        lang={lang}
+        pagePath={buildSeoUrl(lang, view, { serviceId, articleId })}
+      />
 
       <Footer
         lang={lang}

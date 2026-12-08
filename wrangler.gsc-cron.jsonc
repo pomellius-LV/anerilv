@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "aneri-gsc-weekly-cron",
+  "main": "workers/gsc-cron-worker.ts",
+  "compatibility_date": "2026-11-01",
+  "triggers": {
+    "crons": [
+      "0 5 * * 1"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "aneri-production-db",
+      "database_id": "e356eee0-ed72-4c96-a0bf-d87f44834d6e"
+    }
+  ],
+  "vars": {
+    "GSC_SITE_URL": "sc-domain:aneri.lv"
+  }
+}

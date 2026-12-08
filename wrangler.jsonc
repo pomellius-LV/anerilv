@@ -14,6 +14,13 @@
       "database_id": "e356eee0-ed72-4c96-a0bf-d87f44834d6e"
     }
   ],
+  // Production Cloudflare R2 Gallery Storage binding
+  "r2_buckets": [
+    {
+      "binding": "GALLERY_BUCKET",
+      "bucket_name": "aneri-gallery"
+    }
+  ],
   // Cloudflare Access Zero Trust configurations
   "vars": {
     "CF_ACCESS_TEAM_DOMAIN": "pomellius.cloudflareaccess.com",
@@ -28,6 +35,12 @@
           "binding": "DB",
           "database_name": "aneri-preview-db",
           "database_id": "a4a300d9-a006-48b5-9a64-a6e70859a775"
+        }
+      ],
+      "r2_buckets": [
+        {
+          "binding": "GALLERY_BUCKET",
+          "bucket_name": "aneri-gallery"
         }
       ],
       "vars": {

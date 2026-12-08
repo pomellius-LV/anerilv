@@ -7,7 +7,10 @@ import {
   SeasonMode,
   SeasonType,
   resolveActiveSeason,
-  getCalendarSeason
+  getCalendarSeason,
+  SiteFeedbackItem,
+  SiteFeedbackSummary,
+  GalleryPhotoItem
 } from '../services/dataService';
 import {
   Lock,
@@ -38,14 +41,23 @@ import {
   Sparkles,
   Leaf,
   Calendar,
-  Star
+  Star,
+  BarChart3,
+  MessageSquare,
+  ThumbsUp,
+  ThumbsDown,
+  Image as ImageIcon
 } from 'lucide-react';
+import { User } from 'firebase/auth';
+import { initGscAuth, gscSignIn, gscLogout } from '../services/gscService';
+import SeoGrowthTab, { GoogleSignInButton } from './SeoGrowthTab';
+import AdminGalleryTab from './AdminGalleryTab';
 
 interface AdminPanelProps {
   setView: (view: View) => void;
 }
 
-type AdminTab = 'services' | 'articles' | 'settings' | 'database';
+type AdminTab = 'services' | 'articles' | 'gallery' | 'seo' | 'feedback' | 'settings' | 'database';
 
 interface RowEditDraft {
   price?: string;
@@ -195,7 +207,58 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ setView }) => {
   // Articles State
   const [articlesList, setArticlesList] = useState<any[]>([]);
 
+  // Google Search Console OAuth State (strictly in-memory access token)
+  const [gscUser, setGscUser] = useState<User | null>(null);
+  const [gscToken, setGscToken] = useState<string | null>(null);
+  const [isSigningInGsc, setIsSigningInGsc] = useState<boolean>(false);
+  const [gscAuthError, setGscAuthError] = useState<string>('');
+  const [isSandboxSession, setIsSandboxSession] = useState<boolean>(false);
+
+  // Visitor Site Feedback State
+  const [feedbackItems, setFeedbackItems] = useState<SiteFeedbackItem[]>([]);
+  const [feedbackSummary, setFeedbackSummary] = useState<SiteFeedbackSummary>({
+    total: 0,
+    yesCount: 0,
+    noCount: 0,
+    satisfactionPct: null,
+    reasonCounts: {}
+  });
+  const [feedbackOffline, setFeedbackOffline] = useState<boolean>(false);
+  const [isLoadingFeedback, setIsLoadingFeedback] = useState<boolean>(false);
+  const [feedbackFilter, setFeedbackFilter] = useState<'all' | 'no' | 'yes'>('all');
+  const [confirmDeleteFeedbackId, setConfirmDeleteFeedbackId] = useState<string | null>(null);
+
+  // Cloudflare R2 Gallery State
+  const [galleryPhotosList, setGalleryPhotosList] = useState<GalleryPhotoItem[]>([]);
+  const [galleryR2Configured, setGalleryR2Configured] = useState<boolean>(false);
+  const [galleryD1Configured, setGalleryD1Configured] = useState<boolean>(false);
+  const [galleryOffline, setGalleryOffline] = useState<boolean>(false);
+  const [isLoadingGallery, setIsLoadingGallery] = useState<boolean>(false);
+
   const ui = UI_COPY[editorLang];
+
+  const loadAdminFeedback = async () => {
+    setIsLoadingFeedback(true);
+    const res = await dataService.fetchAdminFeedback();
+    setIsLoadingFeedback(false);
+    if (res.ok) {
+      setFeedbackItems(res.items);
+      setFeedbackSummary(res.summary);
+      setFeedbackOffline(Boolean(res.offline));
+    }
+  };
+
+  const loadAdminGallery = async () => {
+    setIsLoadingGallery(true);
+    const res = await dataService.fetchAdminGalleryPhotos();
+    setIsLoadingGallery(false);
+    setGalleryR2Configured(res.r2Configured);
+    setGalleryD1Configured(res.d1Configured);
+    setGalleryOffline(Boolean(res.offline));
+    if (res.ok) {
+      setGalleryPhotosList(res.photos);
+    }
+  };
 
   // 1. Verify Cloudflare Access Authentication on mount
   const verifyAccess = async () => {
@@ -206,9 +269,12 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ setView }) => {
       const auth = await dataService.checkAdminAuth();
       if (auth.authenticated && auth.email) {
         setIsAuthenticated(true);
+        setIsSandboxSession(false);
         setAdminEmail(auth.email);
         loadServices();
         loadAdminSettings();
+        loadAdminFeedback();
+        loadAdminGallery();
       } else {
         setIsAuthenticated(false);
         setAuthReason(auth.reason);
@@ -225,6 +291,59 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ setView }) => {
   useEffect(() => {
     verifyAccess();
   }, []);
+
+  // Listen to Firebase Auth state for Google Search Console OAuth token lifecycle
+  useEffect(() => {
+    const unsubscribe = initGscAuth(
+      (user, token) => {
+        setGscUser(user);
+        setGscToken(token);
+        setGscAuthError('');
+      },
+      emailMismatch => {
+        setGscUser(null);
+        setGscToken(null);
+        if (emailMismatch) {
+          setGscAuthError(`Pieeja atļauta tikai īpašniekam (pomellius@gmail.com). Izvēlēts: ${emailMismatch}`);
+        }
+      }
+    );
+    return unsubscribe;
+  }, []);
+
+  const handleGoogleSignIn = async () => {
+    setIsSigningInGsc(true);
+    setGscAuthError('');
+    try {
+      const res = await gscSignIn();
+      setGscUser(res.user);
+      setGscToken(res.accessToken);
+      if (!isAuthenticated && dataService.isPreviewHost()) {
+        setIsSandboxSession(true);
+        setActiveTab('seo');
+        setAdminEmail(res.user.email || 'pomellius@gmail.com');
+        if (servicesList.length === 0) {
+          setServicesList(dataService.getFallbackAdminCatalog());
+        }
+        loadAdminFeedback();
+      }
+    } catch (e: any) {
+      const msg = e?.message || 'Neizdevās pieslēgties Google Search Console.';
+      setGscAuthError(msg);
+      showError(msg);
+    } finally {
+      setIsSigningInGsc(false);
+    }
+  };
+
+  const handleGoogleSignOut = async () => {
+    await gscLogout().catch(() => {});
+    setGscUser(null);
+    setGscToken(null);
+    if (!isAuthenticated) {
+      setIsSandboxSession(false);
+    }
+  };
 
   // 2. Load Services with real permanent IDs from D1
   const loadServices = async () => {
@@ -659,8 +778,11 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ setView }) => {
   // =========================================================================
   // Screen A: Cloudflare Access Gateway (When not authenticated)
   // ZERO PIN / Password fields; strictly enforces Cloudflare Zero Trust
+  // In AI Studio Preview, owner may also sign in with Google for live GSC SEO mode
   // =========================================================================
-  if (!isAuthenticated) {
+  const canAccessDashboard = isAuthenticated || (isSandboxSession && dataService.isPreviewHost());
+
+  if (!canAccessDashboard) {
     const isPreview = authReason === 'preview_env' || dataService.isPreviewHost();
 
     return (
@@ -774,6 +896,26 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ setView }) => {
             >
               <ExternalLink size={14} /> Atvērt Cloudflare Zero Trust (Team: pomellius)
             </a>
+
+            {isPreview && (
+              <div className="pt-4 mt-2 border-t border-stone-700/80 space-y-2.5 text-center">
+                <p className="text-[11px] text-stone-300">
+                  <strong>Google Search Console (Smilškaste / Живая аналитика aneri.lv):</strong> войдите как <span className="font-mono text-rose-300">pomellius@gmail.com</span>, чтобы смотреть реальные позиции, запросы и точки роста прямо здесь.
+                </p>
+                {gscAuthError && (
+                  <p className="text-[11px] text-rose-300 bg-rose-950/60 border border-rose-800 rounded-lg p-2">
+                    {gscAuthError}
+                  </p>
+                )}
+                <div className="flex justify-center">
+                  <GoogleSignInButton
+                    onClick={handleGoogleSignIn}
+                    disabled={isSigningInGsc}
+                    label={isSigningInGsc ? 'Подключение Google...' : 'Sign in with Google'}
+                  />
+                </div>
+              </div>
+            )}
           </div>
 
           <div className="mt-8 pt-6 border-t border-stone-700/60 text-center">
@@ -801,7 +943,7 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ setView }) => {
             <div className="flex items-center gap-2.5">
               <span className="text-2xl font-serif font-bold text-primary">Aneri</span>
               <span className="text-[11px] font-mono uppercase bg-stone-800 text-rose-300 border border-stone-700 px-2 py-0.5 rounded font-semibold">
-                Admin Panel v2.20
+                {isAuthenticated ? 'Admin Panel v2.20' : 'Preview Sandbox · GSC Live'}
               </span>
             </div>
             <div className="hidden sm:flex items-center gap-2 text-xs text-stone-400 border-l border-stone-800 pl-4">
@@ -809,7 +951,7 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ setView }) => {
               <span>
                 D1:{' '}
                 <strong className={isD1Live ? 'text-emerald-300 font-mono' : 'text-amber-300 font-mono'}>
-                  {isD1Live ? 'Connected' : 'Rezerves režīms'}
+                  {isD1Live ? 'Connected' : isAuthenticated ? 'Rezerves režīms' : 'Tikai aneri.lv'}
                 </strong>
               </span>
             </div>
@@ -859,6 +1001,8 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ setView }) => {
             <button
               onClick={() => {
                 setIsAuthenticated(false);
+                setIsSandboxSession(false);
+                handleGoogleSignOut();
                 setAuthError('Sesija pabeigta.');
               }}
               className="bg-rose-950/60 hover:bg-rose-900 text-rose-300 border border-rose-800/60 px-3 py-1.5 rounded-lg text-xs font-semibold uppercase tracking-wider transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
@@ -889,6 +1033,42 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ setView }) => {
             }`}
           >
             <FileText size={15} /> Publikācijas (11)
+          </button>
+          <button
+            onClick={() => {
+              setActiveTab('gallery');
+              loadAdminGallery();
+            }}
+            className={`px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors border-b-2 flex items-center gap-2 whitespace-nowrap ${
+              activeTab === 'gallery'
+                ? 'border-primary text-primary bg-stone-800/40'
+                : 'border-transparent text-stone-400 hover:text-stone-200'
+            }`}
+          >
+            <ImageIcon size={15} /> Galerija R2 (<span className="tabular-nums">{galleryPhotosList.length}</span>)
+          </button>
+          <button
+            onClick={() => setActiveTab('seo')}
+            className={`px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors border-b-2 flex items-center gap-2 whitespace-nowrap ${
+              activeTab === 'seo'
+                ? 'border-primary text-primary bg-stone-800/40'
+                : 'border-transparent text-stone-400 hover:text-stone-200'
+            }`}
+          >
+            <BarChart3 size={15} /> SEO &amp; Google Console
+          </button>
+          <button
+            onClick={() => {
+              setActiveTab('feedback');
+              loadAdminFeedback();
+            }}
+            className={`px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors border-b-2 flex items-center gap-2 whitespace-nowrap ${
+              activeTab === 'feedback'
+                ? 'border-primary text-primary bg-stone-800/40'
+                : 'border-transparent text-stone-400 hover:text-stone-200'
+            }`}
+          >
+            <MessageSquare size={15} /> Отзывы о сайте (<span className="tabular-nums">{feedbackSummary.total}</span>)
           </button>
           <button
             onClick={() => setActiveTab('database')}
@@ -1573,6 +1753,14 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ setView }) => {
                     <span>0003_seed_all_articles.sql</span>
                     <span className="text-emerald-600 font-bold">Aktīvs (11 Articles Seed)</span>
                   </div>
+                  <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 flex items-center justify-between">
+                    <span>0004_gsc_and_seo_overrides.sql</span>
+                    <span className="text-emerald-600 font-bold">Aktīvs (GSC &amp; Live SEO)</span>
+                  </div>
+                  <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 flex items-center justify-between">
+                    <span>0005_site_feedback.sql</span>
+                    <span className="text-emerald-600 font-bold">Aktīvs (Site UX Feedback)</span>
+                  </div>
                 </div>
               </div>
 
@@ -1604,6 +1792,259 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ setView }) => {
             </div>
           </div>
         )}
+
+        {/* Tab: Cloudflare R2 Gallery */}
+        {activeTab === 'gallery' && (
+          <AdminGalleryTab
+            photos={galleryPhotosList}
+            r2Configured={galleryR2Configured}
+            d1Configured={galleryD1Configured}
+            isOffline={galleryOffline}
+            isLoading={isLoadingGallery}
+            onRefresh={loadAdminGallery}
+            onOpenPublicGallery={() => setView('gallery')}
+            onNotifySuccess={showSuccess}
+            onNotifyError={showError}
+          />
+        )}
+
+        {/* Tab 3 (new): SEO & Google Search Console */}
+        {activeTab === 'seo' && (
+          <SeoGrowthTab
+            gscUser={gscUser}
+            gscToken={gscToken}
+            isSigningInGsc={isSigningInGsc}
+            onGoogleSignIn={handleGoogleSignIn}
+            onGoogleSignOut={handleGoogleSignOut}
+            isD1Live={isD1Live}
+            isSandboxOnly={!isAuthenticated}
+            onNotifySuccess={showSuccess}
+            onNotifyError={showError}
+          />
+        )}
+
+        {/* Tab 4: Visitor Site Feedback */}
+        {activeTab === 'feedback' && (() => {
+          const reasonLabelsRu: Record<string, string> = {
+            hard_to_find_prices: 'Сложно найти цены',
+            need_more_photos: 'Не хватает фото работ',
+            want_online_booking: 'Нужна онлайн-запись',
+            want_card_payment: 'Хотелось бы оплату картой',
+            mobile_navigation: 'Неудобно с телефона',
+            other: 'Другое'
+          };
+
+          const sortedReasons = Object.entries(feedbackSummary.reasonCounts || {}).sort(
+            (a, b) => Number(b[1]) - Number(a[1])
+          );
+          const topReasonEntry = sortedReasons[0];
+          const visibleFeedback = feedbackItems.filter(item =>
+            feedbackFilter === 'all' ? true : item.vote === feedbackFilter
+          );
+
+          const handleDeleteFeedback = async (id: string) => {
+            setConfirmDeleteFeedbackId(null);
+            const res = await dataService.deleteAdminFeedback(id);
+            if (res.ok) {
+              showSuccess('Отзыв удалён.');
+              await loadAdminFeedback();
+            } else {
+              showError(res.error || 'Не удалось удалить отзыв.');
+            }
+          };
+
+          return (
+            <div className="space-y-6 max-w-5xl">
+              {/* Header + KPI Strip */}
+              <div className="bg-white rounded-2xl p-6 shadow-sm border border-stone-200 space-y-5">
+                <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-stone-100">
+                  <div className="space-y-1">
+                    <h2 className="text-lg font-serif font-bold text-stone-900 flex items-center gap-2">
+                      <MessageSquare size={18} className="text-primary shrink-0" />
+                      <span>Отзывы посетителей о сайте («Понравился ли сайт?»)</span>
+                    </h2>
+                    <p className="text-xs text-stone-600">
+                      Анализ быстрых ответов и замечаний со всех страниц сайта (LV / RU / EN) для роста конверсии и CTR.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={loadAdminFeedback}
+                    disabled={isLoadingFeedback}
+                    className="px-3.5 py-2 rounded-xl border border-stone-200 bg-stone-50 hover:bg-stone-100 text-stone-700 text-xs font-semibold inline-flex items-center gap-1.5"
+                  >
+                    <RefreshCw size={14} className={isLoadingFeedback ? 'animate-spin' : ''} />
+                    <span>Обновить</span>
+                  </button>
+                </div>
+
+                {feedbackOffline && (
+                  <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5">
+                    Режим предпросмотра: отображаются ответы из локального хранилища браузера (в продакшене сохраняется в Cloudflare D1).
+                  </p>
+                )}
+
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
+                    <div className="text-[11px] uppercase tracking-wider font-bold text-stone-500">Всего ответов</div>
+                    <div className="text-2xl font-serif font-bold text-stone-900 tabular-nums mt-1">
+                      {feedbackSummary.total}
+                    </div>
+                  </div>
+                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
+                    <div className="text-[11px] uppercase tracking-wider font-bold text-stone-500">Понравился («Да»)</div>
+                    <div className="text-2xl font-serif font-bold text-emerald-700 tabular-nums mt-1">
+                      {feedbackSummary.yesCount}
+                      {feedbackSummary.satisfactionPct !== null && (
+                        <span className="text-sm font-sans font-semibold text-stone-500 ml-2">
+                          ({feedbackSummary.satisfactionPct}%)
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
+                    <div className="text-[11px] uppercase tracking-wider font-bold text-stone-500">Замечания («Нет»)</div>
+                    <div className="text-2xl font-serif font-bold text-primary tabular-nums mt-1">
+                      {feedbackSummary.noCount}
+                    </div>
+                  </div>
+                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
+                    <div className="text-[11px] uppercase tracking-wider font-bold text-stone-500">Главная причина</div>
+                    <div className="text-sm font-bold text-stone-900 mt-1.5 leading-snug">
+                      {topReasonEntry
+                        ? `${reasonLabelsRu[topReasonEntry[0]] || topReasonEntry[0]} (${topReasonEntry[1]})`
+                        : 'Пока нет замечаний'}
+                    </div>
+                  </div>
+                </div>
+
+                {sortedReasons.length > 0 && (
+                  <div className="pt-2 border-t border-stone-100">
+                    <div className="text-[11px] uppercase tracking-wider font-bold text-stone-500 mb-2.5">
+                      Частота замечаний по тегам
+                    </div>
+                    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                      {sortedReasons.map(([key, count]) => (
+                        <div
+                          key={key}
+                          className="flex items-center justify-between px-3.5 py-2 rounded-xl bg-stone-50 border border-stone-200 text-xs"
+                        >
+                          <span className="font-medium text-stone-800">{reasonLabelsRu[key] || key}</span>
+                          <span className="font-mono font-bold text-primary tabular-nums">{count}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Filter Bar & Chronological Feed */}
+              <div className="bg-white rounded-2xl p-6 shadow-sm border border-stone-200 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="inline-flex rounded-xl bg-stone-100 p-1 border border-stone-200">
+                    {[
+                      { id: 'all' as const, label: `Все (${feedbackItems.length})` },
+                      { id: 'no' as const, label: `Только замечания (${feedbackSummary.noCount})` },
+                      { id: 'yes' as const, label: `Положительные (${feedbackSummary.yesCount})` }
+                    ].map(opt => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setFeedbackFilter(opt.id)}
+                        className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                          feedbackFilter === opt.id
+                            ? 'bg-primary text-white shadow-sm'
+                            : 'text-stone-600 hover:text-stone-900'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {visibleFeedback.length === 0 ? (
+                  <div className="py-10 text-center text-xs text-stone-500 border border-dashed border-stone-200 rounded-xl">
+                    Отзывов в этой категории пока нет.
+                  </div>
+                ) : (
+                  <div className="divide-y divide-stone-100 border border-stone-200 rounded-xl overflow-hidden">
+                    {visibleFeedback.map(item => (
+                      <div key={item.id} className="p-4 sm:p-5 bg-white hover:bg-stone-50/70 transition-colors space-y-2.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-3 text-xs">
+                            <span
+                              className={`inline-flex items-center gap-1.5 font-bold ${
+                                item.vote === 'yes' ? 'text-emerald-700' : 'text-primary'
+                              }`}
+                            >
+                              {item.vote === 'yes' ? <ThumbsUp size={14} /> : <ThumbsDown size={14} />}
+                              {item.vote === 'yes' ? 'Понравился' : 'Есть замечание'}
+                            </span>
+                            <span className="text-stone-300">|</span>
+                            <span className="font-mono text-stone-700">{item.pagePath}</span>
+                            <span className="text-stone-300">|</span>
+                            <span className="uppercase font-semibold text-stone-500">{item.lang}</span>
+                            {item.createdAt && (
+                              <>
+                                <span className="text-stone-300">|</span>
+                                <span className="font-mono text-stone-400 tabular-nums">
+                                  {item.createdAt.replace('T', ' ').slice(0, 16)}
+                                </span>
+                              </>
+                            )}
+                          </div>
+
+                          {confirmDeleteFeedbackId === item.id ? (
+                            <div className="inline-flex items-center gap-1.5 text-xs">
+                              <span className="text-stone-500 font-medium">Удалить?</span>
+                              <button
+                                type="button"
+                                onClick={() => handleDeleteFeedback(item.id)}
+                                className="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-bold"
+                              >
+                                Да
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setConfirmDeleteFeedbackId(null)}
+                                className="px-2.5 py-1 rounded-lg bg-stone-200 text-stone-700 font-bold"
+                              >
+                                Нет
+                              </button>
+                            </div>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => setConfirmDeleteFeedbackId(item.id)}
+                              title="Удалить отзыв"
+                              className="p-1.5 text-stone-400 hover:text-rose-600 rounded-lg transition-colors"
+                            >
+                              <Trash2 size={14} />
+                            </button>
+                          )}
+                        </div>
+
+                        {item.reasons && item.reasons.length > 0 && (
+                          <div className="text-xs text-stone-700">
+                            <span className="font-semibold text-stone-500 mr-1.5">Причины:</span>
+                            {item.reasons.map(r => reasonLabelsRu[r] || r).join(' · ')}
+                          </div>
+                        )}
+
+                        {item.comment && (
+                          <p className="text-sm text-stone-800 bg-stone-50 border border-stone-200/80 rounded-xl px-4 py-2.5 leading-relaxed whitespace-pre-line">
+                            {item.comment}
+                          </p>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          );
+        })()}
 
         {/* Tab 4: Settings */}
         {activeTab === 'settings' && (

@@ -12,6 +12,7 @@ import {
   Phone,
   MapPin,
   Car,
+  TrainFront,
   ChevronDown,
   BookOpen
 } from 'lucide-react';
@@ -35,7 +36,10 @@ const LABELS: Record<
     articlesHeading: string;
     otherServicesHeading: string;
     addressShort: string;
+    transitLine: string;
     parkingBadge: string;
+    neighborhoodTitle: string;
+    neighborhoodText: string;
   }
 > = {
   lv: {
@@ -43,24 +47,36 @@ const LABELS: Record<
     faqHeading: 'Biežie jautājumi par pakalpojumu',
     articlesHeading: 'Noderīgi padomi un ceļveži',
     otherServicesHeading: 'Citi Salons Aneri pakalpojumi Rīgā',
-    addressShort: 'Latgales iela 264, Rīga (Ķengarags · pie TC Dole)',
-    parkingBadge: 'Bezmaksas privātā stāvvieta klientiem'
+    addressShort: 'Latgales iela 264 (bij. Maskavas), Rīga, Ķengarags · pie TC Dole / Mego',
+    transitLine: '7. un 14. tramvajs («Rušonu iela») · 15. trolejbuss · Autobusi 15, 18, 31, 45, 49, 60',
+    parkingBadge: 'Bezmaksas privātā stāvvieta pie ieejas',
+    neighborhoodTitle: 'Atrašanās vieta Ķengaragā un tuvējās ielas',
+    neighborhoodText:
+      'Salons Aneri atrodas Latgales ielā 264 (bijusī Maskavas iela 264) pretim TC Dole un veikalam Mego — dažu minūšu attālumā no Rušonu, Prūšu, Malnavas, Aglonas, Višķu un Lokomotīves ielas, ar bezmaksas stāvvietu tieši pie ieejas.'
   },
   ru: {
     fullPriceLink: 'Смотреть полный прайс-лист салона',
     faqHeading: 'Частые вопросы об услуге',
     articlesHeading: 'Полезные статьи и советы мастеров',
     otherServicesHeading: 'Другие услуги Salons Aneri в Риге',
-    addressShort: 'ул. Латгалес 264, Рига (Кенгарагс · возле ТЦ Dole)',
-    parkingBadge: 'Бесплатная частная парковка у входа'
+    addressShort: 'ул. Латгалес 264 (бывш. Маскавас), Рига, Кенгарагс · возле ТЦ Dole / Mego',
+    transitLine: 'Трамваи 7 и 14 («Rušonu iela») · 15-й троллейбус · Автобусы 15, 18, 31, 45, 49, 60',
+    parkingBadge: 'Бесплатная частная парковка у входа',
+    neighborhoodTitle: 'Расположение в Кенгарагсе и соседние улицы',
+    neighborhoodText:
+      'Salons Aneri расположен по адресу ул. Латгалес 264 (бывшая ул. Маскавас 264) рядом с ТЦ Dole и Mego — в нескольких минутах ходьбы от улиц Rušonu, Prūšu, Malnavas, Aglonas, Višķu и Lokomotīves, с бесплатной парковкой прямо у дверей.'
   },
   en: {
     fullPriceLink: 'View full salon price list',
     faqHeading: 'Frequently Asked Questions',
     articlesHeading: 'Care Guides & Expert Tips',
     otherServicesHeading: 'Other Services at Aneri Salon Riga',
-    addressShort: 'Latgales iela 264, Riga (near TC Dole)',
-    parkingBadge: 'Free private parking right outside'
+    addressShort: 'Latgales iela 264 (ex-Maskavas), Kengarags, Riga · near TC Dole / Mego',
+    transitLine: 'Trams 7 & 14 ("Rušonu iela") · Trolleybus 15 · Buses 15, 18, 31, 45, 49, 60',
+    parkingBadge: 'Free private parking right outside',
+    neighborhoodTitle: 'Kengarags Location & Nearby Streets',
+    neighborhoodText:
+      'Aneri Salon is located at Latgales iela 264 (formerly Maskavas iela 264) near TC Dole and Mego — minutes from Rušonu, Prūšu, Malnavas, Aglonas, Višķu, and Lokomotīves streets, with free private entrance parking.'
   }
 };
 
@@ -172,6 +188,13 @@ const ServiceLandingPage: React.FC<ServiceLandingPageProps> = ({
                   <span className="inline-flex items-center gap-2">
                     <MapPin size={14} className="text-[#E33955] shrink-0" />
                     {labels.addressShort}
+                  </span>
+                  <span aria-hidden="true" className="text-white/30">
+                    ·
+                  </span>
+                  <span className="inline-flex items-center gap-2">
+                    <TrainFront size={14} className="text-[#E33955] shrink-0" />
+                    {labels.transitLine}
                   </span>
                   <span aria-hidden="true" className="text-white/30">
                     ·
@@ -350,6 +373,19 @@ const ServiceLandingPage: React.FC<ServiceLandingPageProps> = ({
             </div>
           </section>
         )}
+
+        {/* Quiet Editorial Neighborhood Access Block (Latgales / ex-Maskavas + Nearby Streets) */}
+        <section className="mb-12 bg-white rounded-2xl border border-slate-200/90 px-6 py-5 sm:px-8 sm:py-6 flex items-start gap-4">
+          <MapPin size={18} className="text-[#8E1B32] shrink-0 mt-1" />
+          <div>
+            <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-[#25282E] mb-1.5">
+              {labels.neighborhoodTitle}
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 font-light leading-relaxed">
+              {labels.neighborhoodText}
+            </p>
+          </div>
+        </section>
 
         {/* Internal Cross-Linking to Other 5 Thematic Riga Pages */}
         <section className="pt-10 border-t border-slate-200">

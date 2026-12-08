@@ -20,7 +20,7 @@ interface FooterProps {
 
 const Footer: React.FC<FooterProps> = ({ lang, content, onNavigate, onBookingCall }) => {
   const { footer, nav } = content;
-  const mapUrl = "https://www.google.com/maps/place/56%C2%B054'30.6%22N+24%C2%B010'56.3%22E/@56.9085003,24.1822941,17z/";
+  const mapUrl = 'https://www.google.com/maps/search/?api=1&query=Salons+Aneri%2C+Latgales+iela+264%2C+Riga';
   const instagramUrl = "https://www.instagram.com/salons_aneri/";
   const facebookUrl = "https://www.facebook.com/61568612101531/about/";
 
@@ -57,7 +57,11 @@ const Footer: React.FC<FooterProps> = ({ lang, content, onNavigate, onBookingCal
               Salons <span className="text-[#E33955]">Aneri</span>
             </a>
             <p className="leading-relaxed mb-8 text-[#E3E7ED]/90 font-light text-base">
-              Mūsu mērķis ir sniegt Jums visaugstākās kvalitātes skaistumkopšanas pakalpojumus Rīgā, Ķengarāgā.
+              {lang === 'ru'
+                ? 'Качественные услуги красоты в Кенгарагсе, Рига — 12–15 минут от центра на трамваях 7 и 14, честные цены и бесплатная парковка у входа.'
+                : lang === 'en'
+                ? 'Quality beauty services in Kengarags, Riga — 12–15 min from the center via Trams 7 & 14, fair pricing, and free private entrance parking.'
+                : 'Augstākās kvalitātes skaistumkopšanas pakalpojumi Ķengaragā, Rīgā — 12–15 min no centra ar 7. un 14. tramvaju un bezmaksas stāvvieta pie ieejas.'}
             </p>
             <div className="flex gap-4">
               <a
@@ -157,9 +161,15 @@ const Footer: React.FC<FooterProps> = ({ lang, content, onNavigate, onBookingCal
                   <span className="block text-white font-medium text-base leading-snug group-hover:text-[#E33955] transition-colors">
                     Latgales iela 264
                   </span>
-                  <span className="text-[#C7CDD6] text-sm font-light">Rīga, Ķengarags</span>
+                  <span className="text-[#C7CDD6] text-sm font-light">
+                    {lang === 'ru'
+                      ? 'Рига, Кенгарагс · Трамваи 7 и 14, тролл. 15, авт. 15, 18, 31, 45, 49, 60'
+                      : lang === 'en'
+                      ? 'Riga, Kengarags · Trams 7 & 14, Trolleybus 15, Buses 15, 18, 31, 45, 49, 60'
+                      : 'Rīga, Ķengarags · 7. un 14. tramvajs, 15. trolejbuss, autobusi 15, 18, 31, 45, 49, 60'}
+                  </span>
                   <span className="flex items-center gap-1 text-[10px] uppercase font-bold text-[#E33955] mt-1.5 tracking-widest opacity-85 group-hover:opacity-100 transition-opacity">
-                    Atvērt kartē <ArrowUpRight size={11} />
+                    {lang === 'ru' ? 'Открыть на карте' : lang === 'en' ? 'Open Map' : 'Atvērt kartē'} <ArrowUpRight size={11} />
                   </span>
                 </div>
               </a>

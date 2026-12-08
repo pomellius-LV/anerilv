@@ -14,7 +14,6 @@ const TRUST_UI: Record<
   Language,
   {
     eyebrow: string;
-    parkingLine: string;
     hoursHeading: string;
     scheduleMonSat: string;
     scheduleSun: string;
@@ -28,41 +27,38 @@ const TRUST_UI: Record<
 > = {
   lv: {
     eyebrow: 'Uzticība un Komforts · Rīga',
-    parkingLine: 'Bezmaksas privātā stāvvieta pie ieejas un ērts 7. tramvajs no centra',
     hoursHeading: 'Darba laiks (Rīga)',
     scheduleMonSat: 'P.–S.',
     scheduleSun: 'Sv.',
     googleReviewsSingular: 'atsauksme Google',
     googleReviewsPlural: 'atsauksmes Google',
-    googleVerifiedFallback: 'Pārbaudīts Google Maps profils · Latgales iela 264',
+    googleVerifiedFallback: 'Salons Aneri Google Maps profils · Latgales iela 264',
     experienceFallback: '15+ gadu pieredze Rīgā',
-    openGoogleBtn: 'Skatīt Google Maps atsauksmes',
+    openGoogleBtn: 'Skatīt atsauksmes Google Maps',
     brandsEyebrow: 'Profesionālās kosmētikas zīmoli salonā'
   },
   ru: {
     eyebrow: 'Доверие и Комфорт · Рига',
-    parkingLine: 'Бесплатная частная парковка у входа и прямой 7-й трамвай из центра',
     hoursHeading: 'Время работы (Рига)',
     scheduleMonSat: 'Пн–Сб',
     scheduleSun: 'Вс',
     googleReviewsSingular: 'отзыв в Google',
     googleReviewsPlural: 'отзывов в Google',
-    googleVerifiedFallback: 'Профиль в Google Maps · ул. Латгалес 264',
+    googleVerifiedFallback: 'Профиль Salons Aneri в Google Maps · ул. Латгалес 264',
     experienceFallback: 'Более 15 лет опыта в Риге',
     openGoogleBtn: 'Открыть отзывы в Google Maps',
     brandsEyebrow: 'Профессиональная косметика и бренды салона'
   },
   en: {
     eyebrow: 'Trust & Hospitality · Riga',
-    parkingLine: 'Complimentary private parking at the entrance & direct Tram 7 from city center',
     hoursHeading: 'Opening Hours (Riga)',
     scheduleMonSat: 'Mon–Sat',
     scheduleSun: 'Sun',
     googleReviewsSingular: 'Google review',
     googleReviewsPlural: 'Google reviews',
-    googleVerifiedFallback: 'Verified Google Maps location · Latgales iela 264',
+    googleVerifiedFallback: 'Salons Aneri Google Maps profile · Latgales iela 264',
     experienceFallback: '15+ Years Serving Riga',
-    openGoogleBtn: 'View on Google Maps',
+    openGoogleBtn: 'View Google Maps Reviews',
     brandsEyebrow: 'Authentic professional salon brands'
   }
 };
@@ -128,16 +124,11 @@ const Advantages: React.FC<AdvantagesProps> = ({ content, lang = 'lv', onBooking
               </div>
             </div>
 
-            <div className="mt-8 pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-              <div className="flex items-start gap-3 text-sm text-slate-600 max-w-md">
-                <Car size={18} className="text-[#8E1B32] shrink-0 mt-0.5" />
-                <span className="leading-relaxed">{ui.parkingLine}</span>
-              </div>
-
+            <div className="mt-8 pt-6 flex justify-start sm:justify-end">
               <a
                 href="tel:+37127580047"
                 onClick={onBookingCall}
-                className="shrink-0 inline-flex items-center justify-center gap-2.5 bg-[#8E1B32] text-white px-7 py-3.5 rounded-full text-xs font-semibold uppercase tracking-[0.16em] hover:bg-[#3A3E45] transition-colors shadow-sm"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#8E1B32] text-white px-7 py-3.5 rounded-full text-xs font-semibold uppercase tracking-[0.16em] hover:bg-[#3A3E45] transition-colors shadow-sm"
               >
                 <Phone size={15} />
                 <span className="tabular-nums">+371 27580047</span>

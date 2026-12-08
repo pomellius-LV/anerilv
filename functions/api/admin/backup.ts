@@ -17,6 +17,10 @@ const D1_TABLES = [
   'site_settings',
   'admin_users',
   'audit_logs',
+  'gsc_snapshots',
+  'seo_overrides',
+  'site_feedback',
+  'gallery_photos',
   'schema_migrations'
 ] as const;
 

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Content, Language, View } from '../types';
 import { buildSeoUrl } from '../data/seoRoutes';
-import { ChevronDown, MapPin, Navigation, ArrowLeft, TramFront } from 'lucide-react';
+import { ChevronDown, MapPin, Navigation, ArrowLeft, TramFront, Compass } from 'lucide-react';
 
 interface FAQPageProps {
   lang: Language;
@@ -9,10 +9,60 @@ interface FAQPageProps {
   setView: (view: View) => void;
 }
 
+const FAQ_SIDEBAR: Record<
+  Language,
+  {
+    heading: string;
+    subAddress: string;
+    areaLabel: string;
+    streetsLabel: string;
+    streetsList: string;
+    transitLabel: string;
+    transitDetailLine1: string;
+    transitDetailLine2: string;
+    openMapBtn: string;
+  }
+> = {
+  lv: {
+    heading: 'Informācija',
+    subAddress: 'bijusī Maskavas iela 264',
+    areaLabel: 'Rīga, Ķengarags (blakus TC Dole / Mego)',
+    streetsLabel: 'Tuvējās ielas:',
+    streetsList: 'Rušonu, Prūšu, Malnavas, Aglonas, Višķu un Lokomotīves iela',
+    transitLabel: 'Transports:',
+    transitDetailLine1: '7. un 14. tramvajs (pietura «Rušonu iela»)',
+    transitDetailLine2: '15. trolejbuss · Autobusi: 15, 18, 31, 45, 49, 60',
+    openMapBtn: 'Atvērt kartē'
+  },
+  ru: {
+    heading: 'Информация',
+    subAddress: 'бывшая ул. Маскавас 264',
+    areaLabel: 'Рига, Кенгарагс (рядом с ТЦ Dole / Mego)',
+    streetsLabel: 'Соседние улицы:',
+    streetsList: 'Rušonu, Prūšu, Malnavas, Aglonas, Višķu и Lokomotīves',
+    transitLabel: 'Транспорт:',
+    transitDetailLine1: 'Трамваи 7 и 14 (остановка «Rušonu iela»)',
+    transitDetailLine2: '15-й троллейбус · Автобусы: 15, 18, 31, 45, 49, 60',
+    openMapBtn: 'Открыть на карте'
+  },
+  en: {
+    heading: 'Location Info',
+    subAddress: 'formerly Maskavas iela 264',
+    areaLabel: 'Riga, Kengarags (next to TC Dole / Mego)',
+    streetsLabel: 'Nearby streets:',
+    streetsList: 'Rušonu, Prūšu, Malnavas, Aglonas, Višķu & Lokomotīves iela',
+    transitLabel: 'Transit:',
+    transitDetailLine1: 'Trams 7 & 14 ("Rušonu iela" stop)',
+    transitDetailLine2: 'Trolleybus 15 · Buses: 15, 18, 31, 45, 49, 60',
+    openMapBtn: 'Open on Google Maps'
+  }
+};
+
 const FAQPage: React.FC<FAQPageProps> = ({ lang, content, setView }) => {
   const [openId, setOpenId] = useState<string | null>(null);
+  const side = FAQ_SIDEBAR[lang] || FAQ_SIDEBAR.lv;
   const mapUrl =
-    "https://www.google.com/maps/place/56%C2%B054'30.6%22N+24%C2%B010'56.3%22E/@56.9085003,24.1822941,17z/";
+    'https://www.google.com/maps/search/?api=1&query=Salons+Aneri%2C+Latgales+iela+264%2C+Riga';
 
   return (
     <section className="min-h-screen bg-[#F5F6F8]">
@@ -108,25 +158,37 @@ const FAQPage: React.FC<FAQPageProps> = ({ lang, content, setView }) => {
                 className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#8E1B32] via-[#E33955] to-[#8E1B32]"
                 aria-hidden="true"
               />
-              <h3 className="text-3xl font-serif font-semibold mb-8">Informācija</h3>
-              <div className="space-y-8">
+              <h3 className="text-3xl font-serif font-semibold mb-8">{side.heading}</h3>
+              <div className="space-y-7">
                 <div className="flex gap-4">
                   <MapPin className="text-[#E33955] shrink-0" size={22} />
                   <div>
-                    <p className="font-semibold text-lg mb-1">Latgales iela 264</p>
-                    <p className="text-[#C7CDD6] text-sm">Rīga, Ķengarags (blakus TC Dole)</p>
+                    <p className="font-semibold text-lg leading-tight">Latgales iela 264</p>
+                    <p className="text-[#E3E7ED]/90 text-xs mt-1">{side.subAddress}</p>
+                    <p className="text-[#C7CDD6] text-sm mt-1">{side.areaLabel}</p>
+                  </div>
+                </div>
+                <div className="flex gap-4">
+                  <Compass className="text-[#E33955] shrink-0" size={22} />
+                  <div>
+                    <p className="font-semibold mb-1.5 uppercase tracking-widest text-xs text-[#C7CDD6]">
+                      {side.streetsLabel}
+                    </p>
+                    <p className="text-[#E3E7ED] text-sm leading-relaxed">
+                      {side.streetsList}
+                    </p>
                   </div>
                 </div>
                 <div className="flex gap-4">
                   <TramFront className="text-[#E33955] shrink-0" size={22} />
                   <div>
                     <p className="font-semibold mb-1.5 uppercase tracking-widest text-xs text-[#C7CDD6]">
-                      Transports:
+                      {side.transitLabel}
                     </p>
                     <p className="text-[#E3E7ED] text-sm leading-relaxed">
-                      7. tramvajs
+                      {side.transitDetailLine1}
                       <br />
-                      Autobusi: 15, 18, 31, 49, 60
+                      {side.transitDetailLine2}
                     </p>
                   </div>
                 </div>
@@ -137,7 +199,7 @@ const FAQPage: React.FC<FAQPageProps> = ({ lang, content, setView }) => {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2.5 bg-[#8E1B32] text-white px-7 py-3.5 rounded-full font-semibold uppercase tracking-widest text-xs hover:bg-white hover:text-[#25282E] transition-all"
                   >
-                    <Navigation size={14} /> Atvērt kartē
+                    <Navigation size={14} /> {side.openMapBtn}
                   </a>
                 </div>
               </div>

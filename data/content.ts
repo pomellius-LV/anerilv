@@ -5,9 +5,9 @@ import { getArticlesForLanguage } from './articles';
 export const contentData: Record<Language, Content> = {
   lv: {
     meta: {
-      title: "Cenrādis - Salons Aneri Ķengarāgā | Matu griezumi, Manikīrs, Solārijs",
-      description: "Pilns Salona Aneri pakalpojumu cenrādis. Matu griezumi, manikīrs, pedikīrs, vaksācija, permanentais grims, kosmetoloģija un solārijs.",
-      keywords: "Salons Aneri, frizētava, manikīrs, Rīga, Ķengarags, lētas frizētavas rīgā, frizētava rīgā cenas, frizētava ķengaragā, frizētava rīga, frizetava riga, frizieris riga, matu krāsošana, frizieri rīgā, frizetava kengarags, mego ķengarags, skaistumkopšanas salons, Matrix, L'Oreal",
+      title: "Cenrādis Rīgā – Griezumi no 14 €, Gelish no 20 € | Salons Aneri",
+      description: "Pilns Salons Aneri cenrādis Ķengaragā, Rīgā (Latgales iela 264, bij. Maskavas): matu griezumi no 14 €, bio-ilgviļņi 45–75 €, matu botokss, Gelish no 20 €, kosmetoloģija un solārijs.",
+      keywords: "Salons Aneri, frizētava ķengarags, frizētava, frizētava Rīgā, bio ilgviļņi cenas, matu botokss, manikīrs Ķengaragā, manikīrs Rīgā, Latgales iela 264, bijusī Maskavas iela, 7. un 14. tramvajs, bezmaksas stāvvieta, Matrix, L'Oreal",
     },
     nav: {
       home: "Sākums",
@@ -21,7 +21,7 @@ export const contentData: Record<Language, Content> = {
     },
     hero: {
       title: "Skaistuma māksla Ķengaragā",
-      subText: "Salons Aneri – vieta, kur profesionalitāte satiekas ar komfortu. Mēs atrodamies Latgales ielā 264 un gaidām Jūs katru dienu.",
+      subText: "Pieredzējuši meistari ar vairāk nekā 15 gadu stāžu, individuāla pieeja un skaistuma procedūras par godīgām cenām.",
       cta: "Pierakstīties",
     },
     services: {
@@ -79,7 +79,7 @@ export const contentData: Record<Language, Content> = {
     },
     prices: {
       title: "Pakalpojumu Cenrādis",
-      description: "Salons Aneri piedāvā plašu skaistumkopšanas pakalpojumu klāstu par konkurētspējīgām cenām Ķengaraga sirdī.",
+      description: "Godīgas un pārredzamas cenas visiem Rīgas klientiem bez centra autostāvvietu un uzcenojumu sloga.",
       disclaimer: "* Norādītās cenas ir informatīvas. Precīzu summu meistars noteiks pēc konsultācijas. Norēķini tikai skaidrā naudā.",
       sections: [
         {
@@ -293,26 +293,28 @@ export const contentData: Record<Language, Content> = {
       items: [
         "Vairāk nekā 15 gadu pieredze",
         "Mājīga un silta atmosfēra",
-        "Bezmaksas stāvvieta klientiem",
-        "Pašā Ķengaraga sirdī",
+        "Bezmaksas privātā stāvvieta klientiem",
+        "Pašā Ķengaraga sirdī · pie TC Dole / Mego",
       ],
     },
     faq: {
       title: "Biežie Jautājumi",
-      description: "Viss, kas Jums jāzina pirms vizītes pie mums.",
+      description: "Viss, kas Jums jāzina pirms vizītes — adrese Latgales ielā 264 (bij. Maskavas), tuvējās ielas, transports un cenas.",
       categories: [
         {
           categoryTitle: "Atrašanās vieta un transports",
           items: [
-            { question: "Kur atrodas frizētava Ķengaragā?", answer: "Mēs atrodamies pašā Ķengaraga centrā, Latgales ielā 264. Tas ir ļoti ērti sasniedzams – blakus ir tirdzniecības centrs Dole un veikals Mego." },
-            { question: "Kur atradās restorāns Ščecina?", answer: "Daudzi vietējie iedzīvotāji šo vietu atceras kā bijušo restorānu «Ščecina». Mūsu salons atrodas šajā pašā vēsturiskajā Ķengaraga rajonā, piedāvājot mūsdienīgus skaistumkopšanas pakalpojumus." },
+            { question: "Kur tieši Latgales ielā atrodas salons — vai tā ir bijusī Maskavas iela?", answer: "Jā, mūsu salons atrodas Latgales ielā 264 (bijusī Maskavas iela 264), tieši pretī TC Dole un veikalam Mego. Pie mums 2–5 minūšu attālumā ir Rušonu, Prūšu, Malnavas, Aglonas, Višķu un Lokomotīves iela, un klientiem pie ieejas ir bezmaksas privātā stāvvieta." },
+            { question: "Kur atrodas frizētava Ķengaragā?", answer: "Frizētava un skaistumkopšanas salons Aneri atrodas pašā Ķengaraga sirdī, Latgales ielā 264 (bij. Maskavas iela) — ērti sasniedzams no Rušonu, Prūšu, Malnavas, Aglonas, Višķu un Lokomotīves ielas, blakus TC Dole un Mego." },
+            { question: "Kur atradās restorāns Ščecina?", answer: "Daudzi vietējie iedzīvotāji šo vietu atceras kā bijušo restorānu «Ščecina». Mūsu salons atrodas šajā pašā vēsturiskajā Ķengaraga rajonā (Latgales ielā 264, bij. Maskavas), piedāvājot mūsdienīgus skaistumkopšanas pakalpojumus." },
             { question: "Vai pie salona ir autostāvvieta?", answer: "Jā, tieši pie salona ieejas mūsu klientiem ir pieejama bezmaksas privātā autostāvvieta." },
-            { question: "Kā pie Jums nokļūt ar sabiedrisko transportu?", answer: "Pie mums var nokļūt ar 7. tramvaju vai autobusiem 15, 18, 31, 49, 60 (pietura pie TC Dole)." }
+            { question: "Kā pie Jums nokļūt ar sabiedrisko transportu?", answer: "Tieši pa Latgales ielu (pietura «Rušonu iela») kursē 7. un 14. tramvajs, blakus kursē 15. trolejbuss, kā arī autobusi 15, 18, 31, 45, 49, 60 (pieturas pie Rušonu ielas un TC Dole)." }
           ]
         },
         {
           categoryTitle: "Procedūras un Materiāli",
           items: [
+            { question: "Cik maksā bio-ilgviļņi un vai veicat matu botoksu?", answer: "Bio-ilgviļņi mūsu frizētavā maksā 45.00 - 75.00 € atkarībā no matu garuma (ķīmiskie ilgviļņi 35.00 - 65.00 €). Matu atjaunošanai piedāvājam arī keratīna taisnošanu «GLOBAL» (55–110 €) un konsultējam par matu botoksu." },
             { question: "Vai jūs veicat sarežģītas matu krāsošanas?", answer: "Jā, mūsu frizieri Rīgā specializējas Airtouch, Balayage, Šatuš un citās mūsdienīgās tehnikās." },
             { question: "Kādu kosmētiku jūs izmantojat?", answer: "Darbā izmantojam tikai profesionālu un sertificētu kosmētiku (t.sk. Matrix, L'Oreal Professional), lai garantētu noturīgu rezultātu." },
             { question: "Vai solārija lampas ir drošas?", answer: "Mēs regulāri veicam lampu maiņu un apkopi, lai nodrošinātu drošu un efektīvu iedegumu, ievērojot ES normas." }
@@ -321,7 +323,7 @@ export const contentData: Record<Language, Content> = {
         {
           categoryTitle: "Pakalpojumi un Apmaksa",
           items: [
-            { question: "Kādas ir frizētavas cenas?", answer: "Mūsu mērķis ir piedāvāt augstu kvalitāti par pieejamu cenu. Lētas frizētavas Rīgā bieži taupa uz materiāliem, bet mēs saglabājam demokrātiskas cenas (vīriešu griezums no 12€, sieviešu no 22€), izmantojot tikai profesionālos materiālus." },
+            { question: "Kādas ir frizētavas cenas?", answer: "Mēs saglabājam godīgas cenas ar profesionālu kosmētiku: matu griezumi no 14 € (bērniem 14 €, pensionāriem 14–15 €, vīriešu griezums 16–18 €, sieviešu no 22 €), bio-ilgviļņi 45–75 €." },
             { question: "Vai pie jums var norēķināties ar karti?", answer: "Nē, mēs pieņemam tikai skaidru naudu (Euro)." },
             { question: "Vai piedāvājat dāvanu kartes?", answer: "Jā, pie mums var iegādāties dāvanu kartes par jebkuru summu." },
             { question: "Vai apkalpojat bērnus?", answer: "Protams! Mums ir liela pieredze darbā ar bērniem, sākot no pirmsskolas vecuma. Meistari prot atrast pieeju mazajiem klientiem." },
@@ -362,9 +364,9 @@ export const contentData: Record<Language, Content> = {
   },
   ru: {
     meta: {
-      title: "Прайс-лист - Салон Aneri в Кенгарагсе | Цены на стрижки, Маникюр, Солярий",
-      description: "Полный прайс-лист услуг салона Aneri. Стрижки для женщин, мужчин, детей и пенсионеров. Маникюр, педикюр, ваксация, перманентный макияж и солярий.",
-      keywords: "парикмахерская кенгарагс, парикмахерская рига, парикмахер, парихмахерская, парихмакер, услуги парикмахера, стрижка, цены на стрижки, маникюр рига, гель-лак, педикюр цена, ваксация рига, глубокое бикини, пилинг лица, перманентный макияж брови губы, солярий кенгарагс, мужская стрижка, детская стрижка, покраска волос, салон красоты рига, Matrix, L'Oreal, mego",
+      title: "Цены в Кенгарагсе, Рига – Стрижки от 14 €, Маникюр от 20 € | Aneri",
+      description: "Полный прайс-лист Salons Aneri (ул. Латгалес 264, бывш. Маскавас): стрижки от 14 €, био-завивка, маникюр гель-лак от 20 €, педикюр, чистка лица у косметолога от 40 € и солярий.",
+      keywords: "парикмахерская кенгарагс, парикмахерская Латгалес Маскавас, бывшая улица Маскавас, маникюр, маникюр Рига, чистка лица у косметолога, био-завивка, ботокс волос, солярий Кенгарагс, 7 и 14 трамвай, бесплатная парковка",
     },
     nav: {
       home: "Главная",
@@ -378,7 +380,7 @@ export const contentData: Record<Language, Content> = {
     },
     hero: {
       title: "Salons Aneri",
-      subText: "Ваш оазис красоты и комфорта в Кенгарагсе. Профессиональная команда, уютная атмосфера и высокое качество в каждой детали.",
+      subText: "Сильная команда мастеров со стажем более 15 лет, профессиональная косметика и уютная атмосфера по честным ценам.",
       cta: "Записаться",
     },
     services: {
@@ -436,7 +438,7 @@ export const contentData: Record<Language, Content> = {
     },
     prices: {
       title: "Цены на услуги",
-      description: "Салон Aneri предлагает широкий спектр услуг красоты по доступным ценам в самом сердце Кенгарагса.",
+      description: "Честные цены на весь спектр услуг красоты в Риге — без платной стоянки и наценок центра.",
       disclaimer: "* Указанные цены являются ориентировочными. Точная стоимость согласовывается с мастером перед началом работы. Расчет только наличными.",
       sections: [
         {
@@ -647,25 +649,32 @@ export const contentData: Record<Language, Content> = {
     },
     advantages: {
       title: "Наши преимущества",
-      items: ["Опыт более 15 лет", "Уютная атмосфера", "Бесплатная парковка", "В сердце Кенгарагса"],
+      items: [
+        "Опыт мастеров более 15 лет",
+        "Уютная атмосфера и стерильность",
+        "Бесплатная парковка прямо у входа",
+        "В сердце Кенгарагса · возле ТЦ Dole / Mego"
+      ],
     },
     faq: {
       title: "Частые Вопросы",
-      description: "Полезная информация для вашего визита в наш салон.",
+      description: "Адрес на ул. Латгалес 264 (бывшая ул. Маскавас), соседние улицы Кенгарагса, транспорт и ответы мастеров.",
       categories: [
         {
           categoryTitle: "Локация и транспорт",
           items: [
-            { question: "Где находится парикмахерская в Кенгарагсе?", answer: "Мы находимся на ул. Латгалес 264. Ориентир — торговый центр Dole и магазин Mego. Очень удобное расположение и транспортная доступность." },
-            { question: "Где находился ресторан Щецин?", answer: "Многие местные жители помнят это место как бывший ресторан «Щецин». Наш салон находится в этом же историческом районе Кенгарагса, предлагая современные услуги красоты." },
+            { question: "Где на улице Латгалес находится парикмахерская — это бывшая улица Маскавас?", answer: "Да, наш салон и парикмахерская Латгалес / бывшая Маскавас находятся по адресу ул. Латгалес 264 (бывшая ул. Маскавас 264) — напротив ТЦ Dole и Mego, в районе бывшего ресторана «Щецин». В 2–5 минутах от нас проходят улицы Rušonu, Prūšu, Malnavas, Aglonas, Višķu и Lokomotīves, а у входа есть бесплатная парковка." },
+            { question: "Где находится парикмахерская в Кенгарагсе?", answer: "Мы находимся на ул. Латгалес 264 (бывш. Маскавас 264) рядом с ТЦ Dole и Mego — удобно для жителей улиц Rušonu, Prūšu, Malnavas, Aglonas, Višķu и Lokomotīves, а также гостей со всей Риги." },
+            { question: "Где находился ресторан Щецин?", answer: "Многие местные жители помнят это место как бывший ресторан «Щецин». Наш салон расположен в этом же историческом районе Кенгарагса на ул. Латгалес 264 (бывшая ул. Маскавас 264)." },
             { question: "Есть ли у вас парковка?", answer: "Да, прямо перед входом в салон для наших клиентов есть бесплатная частная парковка." },
-            { question: "Как до вас доехать?", answer: "К нам идет 7-й трамвай или автобусы 15, 18, 31, 49, 60 (остановка ТЦ Доле)." }
+            { question: "Как до вас доехать?", answer: "Прямо по ул. Латгалес (остановка «Rušonu iela») ходят трамваи 7 и 14, рядом проходит 15-й троллейбус и автобусы 15, 18, 31, 45, 49, 60 (остановки у ул. Рушону и ТЦ Dole)." }
           ]
         },
         {
           categoryTitle: "Процедуры и Безопасность",
           items: [
-            { question: "Какие услуги парикмахера вы предлагаете?", answer: "Наш салон предлагает полный спектр услуг парикмахера: от простых стрижек (женских, мужских, детских) до сложного окрашивания (Airtouch, Balayage). Также делаем укладки и химические завивки." },
+            { question: "Сколько стоит био-завивка и делаете ли вы ботокс для волос?", answer: "Био-завивка в нашей парикмахерской стоит 45.00 - 75.00 € в зависимости от длины волос (классическая химическая завивка 35.00 - 65.00 €). Для восстановления волос мы также делаем кератиновое выпрямление GLOBAL (от 55 €) и консультируем по процедурам типа ботокса для волос." },
+            { question: "Какие услуги парикмахера вы предлагаете?", answer: "Наш салон предлагает полный спектр услуг парикмахера: от стрижек (женских, мужских, детских) до сложного окрашивания (Airtouch, Balayage), био-завивки и кератинового ухода." },
             { question: "Какую косметику вы используете?", answer: "Мы работаем только с сертифицированной профессиональной косметикой от ведущих брендов (в т.ч. Matrix, L'Oreal Professional), что гарантирует качество и безопасность." },
             { question: "Безопасен ли солярий?", answer: "Мы регулярно меняем лампы и следим за их ресурсом, чтобы загар был эффективным и безопасным в соответствии с нормами ЕС." }
           ]
@@ -676,14 +685,13 @@ export const contentData: Record<Language, Content> = {
             { question: "Можно ли платить картой?", answer: "Нет, мы принимаем только наличные (Euro)." },
             { question: "Есть ли подарочные карты?", answer: "Да, вы можете приобрести подарочную карту на любую сумму. Это отличный подарок для близких!" },
             { question: "Вы стрижете детей?", answer: "Конечно! У нас большой опыт работы с детьми любого возраста. Мастера умеют найти подход даже к самым маленьким." },
-            { question: "Делаете ли вы мужской маникюр?", answer: "Да, мы предлагаем мужской маникюр, педикюр и уход за лицом." },
+            { question: "Делаете ли вы мужской маникюр и педикюр?", answer: "Да, мы предлагаем классический и мужской маникюр (от 16–20 €), покрытие гель-лаком Gelish (от 20 €), а также аппаратный и мужской педикюр (30–35 €)." },
             { question: "Нужно ли записываться заранее?", answer: "Желательно за 2-3 дня, но часто мы можем найти окошко и в день обращения. Звоните +371 27580047!" },
             { question: "Сколько держится гель-лак?", answer: "При правильном нанесении и уходе гель-лак в нашем салоне держится от 3 до 4 недель, сохраняя идеальный блеск." },
             { question: "Как ухаживать за волосами после кератинового выпрямления?", answer: "Важно использовать безсульфатные шампуни и увлажняющие маски. Наши мастера подберут идеальный домашний уход для вашего типа волос." },
-            { question: "Делаете ли вы мужской педикюр в Риге?", answer: "Да, мы делаем профессиональный аппаратный и классический мужской педикюр. Это не только эстетика, но и здоровье ваших ног." },
-            { question: "Как часто нужно делать чистку лица?", answer: "Для поддержания здоровья кожи чистку лица с ультразвуком рекомендуется делать раз в 1-2 месяца, в зависимости от типа кожи." },
+            { question: "Как проходит чистка лица у косметолога и сколько она стоит?", answer: "Чистка лица у косметолога в Salons Aneri начинается от 40.00 € (ультразвуковая или комбинированная). Перед процедурой косметолог проводит бесплатную 15-минутную консультацию." },
             { question: "Что такое окрашивание Airtouch?", answer: "Airtouch — это премиальная техника окрашивания, создающая плавный переход и визуальный объем. Идеально подходит для маскировки седины и редкого обновления." },
-            { question: "Где сделать недорогой маникюр в Кенгарагсе?", answer: "Салон Aneri предлагает качественный маникюр с гель-лаком по доступным ценам. Мы находимся в самом центре Кенгарагса." }
+            { question: "Где сделать недорогой маникюр в Кенгарагсе?", answer: "Салон Aneri предлагает качественный маникюр и педикюр по честным ценам в центре Кенгарагса — на ул. Латгалес 264 (бывшая ул. Маскавас 264)." }
           ]
         }
       ]
@@ -705,9 +713,9 @@ export const contentData: Record<Language, Content> = {
   },
   en: {
     meta: {
-      title: "Price List - Aneri Salon Riga | Haircuts, Manicure, Solarium",
-      description: "Full service price list for Aneri Salon. Haircuts for women, men, and kids. Manicure, pedicure, waxing, permanent makeup and solarium in Riga.",
-      keywords: "hair salon riga, beauty salon kengarags, hairdresser riga, manicure cost, gel polish, pedicure, waxing riga, brazilian wax, facial peel, permanent makeup riga, solarium kengarags, mens haircut, kids haircut, hair coloring airtouch, local beauty salon, Matrix, L'Oreal, Loreal",
+      title: "Riga Price List – Cuts from 14 €, Gelish from 20 € | Aneri",
+      description: "Full service price list for Aneri Salon at Latgales iela 264 (ex-Maskavas), Kengarags, Riga: haircuts from 14 €, bio-perm 45–75 €, Gelish from 20 €, waxing Riga from 7 €, facials & solarium.",
+      keywords: "hair salon Kengarags, hair salon riga, beauty salon Kengarags, waxing riga, bio-perm Riga, hair botox Riga, Latgales iela 264, former Maskavas iela, manicure Riga, gel polish, pedicure, facial peel, free parking",
     },
     nav: {
       home: "Home",
@@ -721,7 +729,7 @@ export const contentData: Record<Language, Content> = {
     },
     hero: {
       title: "Aneri Salon",
-      subText: "Your oasis of beauty in Kengarags, Riga. Professional team, cozy atmosphere, and high quality in every detail.",
+      subText: "Experienced beauty masters with 15+ years of craft, trusted professional cosmetics, and warm care at fair prices.",
       cta: "Book Appointment",
     },
     services: {
@@ -779,7 +787,7 @@ export const contentData: Record<Language, Content> = {
     },
     prices: {
       title: "Our Pricing",
-      description: "Aneri Salon offers a wide range of beauty services at competitive prices.",
+      description: "Transparent beauty service pricing across Riga with no city-center parking fees or markups.",
       disclaimer: "* Prices are approximate and will be confirmed with the master before service. Cash payments only.",
       sections: [
         {
@@ -945,23 +953,25 @@ export const contentData: Record<Language, Content> = {
       ]
     },
     gallery: { title: "Our Gallery", description: "", categories: [], showMore: "Show more", instagramBtn: "Our Instagram" },
-    advantages: { title: "Why Us?", items: ["Experience > 15 years", "Cozy atmosphere", "Free parking", "Heart of Kengarags"] },
+    advantages: { title: "Why Us?", items: ["Experience > 15 years", "Cozy atmosphere", "Free private entrance parking", "Heart of Kengarags · near TC Dole / Mego"] },
     faq: { 
       title: "FAQ", 
-      description: "Useful information for your visit.", 
+      description: "Everything you need before visiting Latgales iela 264 (formerly Maskavas iela) in Kengarags, Riga.", 
       categories: [
         {
           categoryTitle: "Location & Transport",
           items: [
-            { question: "Where is the hair salon in Kengarags?", answer: "We are located right in the center of Kengarags at Latgales iela 264. It is very easy to find – next to Dole shopping center and Mego." },
-            { question: "Where was the Szczecin restaurant?", answer: "Many locals remember this place as the former «Szczecin» restaurant. Our salon is located in this same historical area of Kengarags, offering modern beauty services." },
+            { question: "Is Latgales iela 264 the former Maskavas iela?", answer: "Yes, Aneri Salon is located at Latgales iela 264 (formerly Maskavas iela 264), directly across from TC Dole and Mego. We are 2–5 minutes from Rušonu, Prūšu, Malnavas, Aglonas, Višķu, and Lokomotīves streets, with free private entrance parking." },
+            { question: "Where is the hair salon in Kengarags?", answer: "We are located right in central Kengarags at Latgales iela 264 (ex-Maskavas) next to Dole shopping center and Mego, serving nearby streets and clients across Riga." },
+            { question: "Where was the Szczecin restaurant?", answer: "Many locals remember this area as the former «Szczecin» restaurant. Our salon sits in this same historic neighborhood of Kengarags at Latgales iela 264." },
             { question: "Do you have parking?", answer: "Yes, we have free private parking right in front of the salon for our customers." },
-            { question: "How to get to you?", answer: "We are at Latgales iela 264 (near TC Dole and Mego). You can take tram 7 or buses 15, 18, 31, 49, 60." }
+            { question: "How to get to you?", answer: "We are at Latgales iela 264 (near TC Dole and Mego). Take Trams 7 or 14 (Rušonu iela stop), Trolleybus 15, or buses 15, 18, 31, 45, 49, 60." }
           ]
         },
         {
           categoryTitle: "Procedures & Safety",
           items: [
+            { question: "Do you offer bio-perm and hair botox or keratin?", answer: "Yes, bio-perm prices are 45.00 - 75.00 € depending on hair length, and GLOBAL keratin straightening starts from 55.00 € alongside consultations comparing keratin and hair botox." },
             { question: "Do you do complex coloring?", answer: "Yes, our masters specialize in Airtouch, Balayage, Shatush. Exact price and time are determined during consultation." },
             { question: "What cosmetics do you use?", answer: "We use only professional certified cosmetics from leading brands (incl. Matrix, L'Oreal Professional)." },
             { question: "Is the solarium safe?", answer: "We regularly change lamps and maintain equipment to ensure safe tanning according to EU standards." }
@@ -980,7 +990,7 @@ export const contentData: Record<Language, Content> = {
             { question: "Do you offer men's pedicures in Riga?", answer: "Yes, we provide professional men's pedicures, including foot care, nail shaping, and a relaxing massage." },
             { question: "How often should I get a facial cleansing?", answer: "Depending on your skin type, an ultrasonic facial cleansing is recommended every 1-2 months." },
             { question: "What is Airtouch hair coloring?", answer: "Airtouch is a modern, gentle coloring technique that creates a natural, sun-kissed look with a seamless blend." },
-            { question: "Where to get a good haircut in Kengarags?", answer: "Aneri Salon offers professional haircuts for women, men, and children at affordable prices in the heart of Kengarags." }
+            { question: "What are your waxing prices in Riga?", answer: "Waxing in Riga starts from 7.00 € for facial zones, 10–12 € for underarms, 18–25 € for full legs, and 25–30 € for deep bikini." }
           ]
         }
       ] 
