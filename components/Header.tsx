@@ -3,6 +3,7 @@ import { Language, Content, View } from '../types';
 import { ServiceSectionId } from '../data/seoRoutes';
 import { Menu, X, Phone, Instagram, Facebook, Download } from 'lucide-react';
 import { generateUrl } from '../App';
+import FrostedBrandOverlay from './FrostedBrandOverlay';
 
 interface HeaderProps {
   lang: Language;
@@ -136,22 +137,24 @@ const Header: React.FC<HeaderProps> = ({
           className="group flex items-baseline gap-1.5 leading-none focus:outline-none z-[110] shrink-0 whitespace-nowrap"
           aria-label="Salons Aneri Home"
         >
-          <span
-            className={`text-2xl sm:text-3xl font-serif font-semibold tracking-tight transition-colors whitespace-nowrap ${
-              !isLight ? 'text-[#25282E]' : 'text-white'
-            }`}
-          >
-            Salons{' '}
+          <FrostedBrandOverlay isLightHeader={!isLight}>
             <span
-              className={
-                !isLight
-                  ? 'text-[#8E1B32]'
-                  : 'text-[#E33955] drop-shadow-[0_1px_10px_rgba(20,22,26,0.5)]'
-              }
+              className={`text-2xl sm:text-3xl font-serif font-semibold tracking-tight transition-colors whitespace-nowrap ${
+                !isLight ? 'text-[#25282E]' : 'text-white'
+              }`}
             >
-              Aneri
+              Salons{' '}
+              <span
+                className={
+                  !isLight
+                    ? 'text-[#8E1B32]'
+                    : 'text-[#E33955] drop-shadow-[0_1px_10px_rgba(20,22,26,0.5)]'
+                }
+              >
+                Aneri
+              </span>
             </span>
-          </span>
+          </FrostedBrandOverlay>
         </a>
 
         {/* Zone 2: Minimalist Desktop Navigation */}

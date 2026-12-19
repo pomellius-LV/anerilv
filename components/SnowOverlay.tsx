@@ -6,7 +6,7 @@ import {
   SeasonType,
   resolveActiveSeason
 } from '../services/dataService';
-import { Snowflake, Flower2, Sparkles, Leaf, Pause, Play } from 'lucide-react';
+import { Snowflake, Flower2, Sparkles, Leaf, EyeOff, Play, X } from 'lucide-react';
 
 interface SnowOverlayProps {
   config?: SnowConfig;
@@ -146,9 +146,12 @@ const HUD_LABELS: Record<
   Language,
   {
     seasons: Record<SeasonType, string>;
-    pause: string;
+    hideWinter: string;
+    hideOther: string;
     resume: string;
-    pausedStatus: string;
+    hiddenWinterStatus: string;
+    hiddenOtherStatus: string;
+    dismissHud: string;
   }
 > = {
   lv: {
@@ -158,9 +161,12 @@ const HUD_LABELS: Record<
       summer: 'Tauriņi',
       autumn: 'Rudens lapas'
     },
-    pause: 'Pauze',
-    resume: 'Turpināt',
-    pausedStatus: 'Pauzēts'
+    hideWinter: 'Noņemt sniegu',
+    hideOther: 'Paslēpt efektu',
+    resume: 'Ieslēgt',
+    hiddenWinterStatus: 'Sniegs noņemts',
+    hiddenOtherStatus: 'Paslēpts',
+    dismissHud: 'Aizvērt paneli'
   },
   ru: {
     seasons: {
@@ -169,9 +175,12 @@ const HUD_LABELS: Record<
       summer: 'Бабочки',
       autumn: 'Листики'
     },
-    pause: 'Пауза',
+    hideWinter: 'Убрать снег',
+    hideOther: 'Убрать эффект',
     resume: 'Включить',
-    pausedStatus: 'Пауза'
+    hiddenWinterStatus: 'Снег убран',
+    hiddenOtherStatus: 'Скрыто',
+    dismissHud: 'Закрыть панель'
   },
   en: {
     seasons: {
@@ -180,14 +189,18 @@ const HUD_LABELS: Record<
       summer: 'Butterflies',
       autumn: 'Leaves'
     },
-    pause: 'Pause',
-    resume: 'Resume',
-    pausedStatus: 'Paused'
+    hideWinter: 'Hide snow',
+    hideOther: 'Hide effect',
+    resume: 'Show',
+    hiddenWinterStatus: 'Snow hidden',
+    hiddenOtherStatus: 'Hidden',
+    dismissHud: 'Close bar'
   }
 };
 
 const SESSION_PAUSED_KEY = 'aneri_snow_paused';
 const SESSION_POPPED_KEY = 'aneri_snow_popped';
+const SESSION_HUD_DISMISSED_KEY = 'aneri_snow_hud_dismissed';
 
 function loadImage(url: string): Promise<HTMLImageElement | null> {
   return new Promise(resolve => {
@@ -629,6 +642,14 @@ const SnowOverlay: React.FC<SnowOverlayProps> = ({ config, enabled, lang }) => {
     return false;
   });
 
+  const [hudDismissed, setHudDismissed] = useState<boolean>(() => {
+    try {
+      return typeof sessionStorage !== 'undefined' && sessionStorage.getItem(SESSION_HUD_DISMISSED_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
+
   const [hasCookieBanner, setHasCookieBanner] = useState<boolean>(false);
   const [hasMobileCallDock, setHasMobileCallDock] = useState<boolean>(false);
 
@@ -655,11 +676,25 @@ const SnowOverlay: React.FC<SnowOverlayProps> = ({ config, enabled, lang }) => {
       const next = !prev;
       try {
         sessionStorage.setItem(SESSION_PAUSED_KEY, next ? '1' : '0');
+        if (!next) {
+          sessionStorage.removeItem(SESSION_HUD_DISMISSED_KEY);
+          setHudDismissed(false);
+        }
+        window.dispatchEvent(new CustomEvent('aneri-seasonal-visibility', { detail: { paused: next } }));
       } catch {
         // Ignore storage errors
       }
       return next;
     });
+  };
+
+  const dismissHud = () => {
+    setHudDismissed(true);
+    try {
+      sessionStorage.setItem(SESSION_HUD_DISMISSED_KEY, '1');
+    } catch {
+      // Ignore storage errors
+    }
   };
 
   useEffect(() => {
@@ -1207,8 +1242,10 @@ const SnowOverlay: React.FC<SnowOverlayProps> = ({ config, enabled, lang }) => {
   }
 
   const copy = HUD_LABELS[lang] || HUD_LABELS.lv;
-  const showHud = poppedCount > 0 || visitorPaused;
+  const showHud = !hudDismissed;
   const seasonLabel = copy.seasons[activeSeason];
+  const hideLabel = activeSeason === 'winter' ? copy.hideWinter : copy.hideOther;
+  const hiddenStatus = activeSeason === 'winter' ? copy.hiddenWinterStatus : copy.hiddenOtherStatus;
 
   return (
     <>
@@ -1222,7 +1259,7 @@ const SnowOverlay: React.FC<SnowOverlayProps> = ({ config, enabled, lang }) => {
       {showHud && (
         <div
           data-snow-hud="true"
-          className={`fixed right-4 z-[45] flex items-center gap-3 px-3.5 py-2 rounded-2xl bg-white/92 backdrop-blur-md border border-stone-200/90 shadow-lg text-stone-800 transition-all duration-200 ${
+          className={`fixed right-4 z-[45] flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/88 backdrop-blur-md border border-slate-200/90 shadow-md text-slate-700 transition-all duration-200 ${
             hasCookieBanner
               ? 'bottom-24 md:bottom-20'
               : hasMobileCallDock
@@ -1230,28 +1267,55 @@ const SnowOverlay: React.FC<SnowOverlayProps> = ({ config, enabled, lang }) => {
                 : 'bottom-4'
           }`}
         >
-          <div className="flex items-center gap-2 text-xs font-medium text-stone-700 whitespace-nowrap">
-            <SeasonIcon season={activeSeason} />
-            <span>{visitorPaused ? copy.pausedStatus : seasonLabel}</span>
-            <span
-              aria-live="polite"
-              className="font-mono font-bold tabular-nums text-stone-900 text-sm"
-            >
-              {poppedCount}
-            </span>
-          </div>
-
-          <span className="h-4 w-px bg-stone-200" aria-hidden="true" />
+          {(poppedCount > 0 || visitorPaused) && (
+            <>
+              <div className="flex items-center gap-1.5 text-xs font-medium text-slate-600 whitespace-nowrap">
+                <SeasonIcon season={activeSeason} />
+                {visitorPaused ? (
+                  <span>{hiddenStatus}</span>
+                ) : (
+                  <>
+                    <span className="hidden sm:inline">{seasonLabel}</span>
+                    <span
+                      aria-live="polite"
+                      className="font-mono font-bold tabular-nums text-slate-900 text-xs"
+                    >
+                      {poppedCount}
+                    </span>
+                  </>
+                )}
+              </div>
+              <span className="h-3.5 w-px bg-slate-200" aria-hidden="true" />
+            </>
+          )}
 
           <button
             type="button"
             onClick={toggleVisitorPause}
-            aria-label={visitorPaused ? copy.resume : copy.pause}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+            aria-label={visitorPaused ? copy.resume : hideLabel}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 hover:text-[#8E1B32] transition-colors whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
           >
-            {visitorPaused ? <Play size={12} /> : <Pause size={12} />}
-            <span>{visitorPaused ? copy.resume : copy.pause}</span>
+            {!visitorPaused && poppedCount === 0 ? (
+              <SeasonIcon season={activeSeason} />
+            ) : visitorPaused ? (
+              <Play size={12} />
+            ) : (
+              <EyeOff size={12} />
+            )}
+            <span>{visitorPaused ? copy.resume : hideLabel}</span>
           </button>
+
+          {visitorPaused && (
+            <button
+              type="button"
+              onClick={dismissHud}
+              aria-label={copy.dismissHud}
+              title={copy.dismissHud}
+              className="p-0.5 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+            >
+              <X size={13} />
+            </button>
+          )}
         </div>
       )}
     </>
