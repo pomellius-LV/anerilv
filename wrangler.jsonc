@@ -18,7 +18,8 @@
   "r2_buckets": [
     {
       "binding": "GALLERY_BUCKET",
-      "bucket_name": "aneri-gallery"
+      "bucket_name": "aneri-gallery",
+      "jurisdiction": "eu"
     }
   ],
   // Cloudflare Access Zero Trust configurations
@@ -40,7 +41,8 @@
       "r2_buckets": [
         {
           "binding": "GALLERY_BUCKET",
-          "bucket_name": "aneri-gallery"
+          "bucket_name": "aneri-gallery",
+          "jurisdiction": "eu"
         }
       ],
       "vars": {
